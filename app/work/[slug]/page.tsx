@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { caseModules } from "@/data/caseModules";
 import { projects } from "@/data/projects";
@@ -8,6 +9,52 @@ import { CaseModules } from "@/components/case-study/CaseModules";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) {
+    return {
+      title: "Project not found",
+    };
+  }
+
+  const image = project.media.endsWith(".mp4") ? "/media/Godboy.png" : project.media;
+  const title = `${project.title} | ${project.category}`;
+
+  return {
+    title,
+    description: project.excerpt,
+    alternates: {
+      canonical: `/work/${project.slug}`,
+    },
+    openGraph: {
+      type: "article",
+      url: `/work/${project.slug}`,
+      title,
+      description: project.excerpt,
+      siteName: "Godboy",
+      images: [
+        {
+          url: image,
+          width: 1200,
+          height: 630,
+          alt: `${project.title} project preview`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: project.excerpt,
+      images: [image],
+    },
+  };
 }
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {

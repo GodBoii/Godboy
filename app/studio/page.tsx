@@ -1,7 +1,38 @@
+import type { Metadata } from "next";
 import { services, stats } from "@/data/site";
 import { StudioGallery } from "@/components/StudioGallery";
 import { TextReveal } from "@/components/TextReveal";
 import { Media } from "@/components/Media";
+
+export const metadata: Metadata = {
+  title: "Studio",
+  description:
+    "About Prajwal Ghadge and GodBoii: AI operating-system experiments, model-tool runtimes, agent backends, Python research code, and product interfaces.",
+  alternates: {
+    canonical: "/studio",
+  },
+  openGraph: {
+    title: "Studio | Prajwal Ghadge",
+    description:
+      "About Prajwal Ghadge and GodBoii: AI systems, model-tool runtimes, agent backends, Python research code, and product interfaces.",
+    url: "/studio",
+    images: [
+      {
+        url: "/media/prajwal.png",
+        width: 1200,
+        height: 630,
+        alt: "Prajwal Ghadge studio profile",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Studio | Prajwal Ghadge",
+    description:
+      "About Prajwal Ghadge and GodBoii: AI systems, model-tool runtimes, agent backends, and product interfaces.",
+    images: ["/media/prajwal.png"],
+  },
+};
 
 export default function StudioPage() {
   return (
