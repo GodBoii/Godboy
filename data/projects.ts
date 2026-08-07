@@ -514,6 +514,43 @@ export const projects: Project[] = [
     media: media.godboy,
     repoUrl: "https://github.com/GodBoii/GodBoii",
   },
+  {
+    slug: "mtp",
+    number: "28",
+    title: "MTP",
+    client: "GodBoii",
+    type: "Python model-tool protocol package",
+    year: "2026",
+    category: "Agent Protocol",
+    awards: ["Python", "MIT", "Protocol"],
+    excerpt:
+      "A Python package repository for model-tool protocol work, with pyproject packaging and an MIT license. It is listed separately from the MTPX documentation frontend so the package work stays visible.",
+    timeframe: "Aug 2026",
+    role: "Protocol design, Python package setup",
+    tags: ["Python", "Protocol", "Agents", "pyproject", "MIT"],
+    accent: "#1a1a1a",
+    media: media.mtpx,
+    repoUrl: "https://github.com/GodBoii/MTP",
+  },
+  {
+    slug: "delta-exchange-option-trade",
+    number: "29",
+    title: "Delta Exchange Option Trade",
+    client: "GodBoii",
+    type: "TypeScript trading interface and deployment",
+    year: "2026",
+    category: "Finance Automation",
+    awards: ["TypeScript", "Trading", "Vercel"],
+    excerpt:
+      "A recent TypeScript project for Delta Exchange option-trading workflows, with a deployed web surface, environment configuration, and Docker Compose setup.",
+    timeframe: "Aug 2026",
+    role: "Frontend, trading workflow design, deployment setup",
+    tags: ["TypeScript", "Options", "Trading", "Docker", "Vercel"],
+    accent: "#ff3928",
+    media: media.trading,
+    repoUrl: "https://github.com/GodBoii/Delta-exchange-option-trade",
+    liveUrl: "https://delta-exchange-option-trade.vercel.app",
+  },
 ];
 
 export const selectedProjects = projects.slice(0, 7);
