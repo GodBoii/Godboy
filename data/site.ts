@@ -64,10 +64,10 @@ export const studioGallery = [
 ].map((item) => item.src.includes("polcognitive") ? { ...item, src: "/media/polycognitive-agent.png" } : item);
 
 export const playgroundItems = [
-  { title: "AI-OS", year: "2026", media: "/media/aehteriai-ppt-website.mp4" },
-  { title: "mtpx", year: "2025", media: "/media/MTP-website.mp4" },
-  { title: "PCA", year: "2025", media: "/media/polycognitive-agent.png" },
-  { title: "Aetheria", year: "2025", media: "/media/aetheria-ai-chatUI.png" },
-  { title: "Polymarket", year: "2026", media: "/media/image copy 8.png" },
-  { title: "Trading Agents", year: "2025", media: "/media/agentic-trading.mp4" },
+  { title: "AI-OS", slug: "ai-os", year: "2026", media: "/media/aehteriai-ppt-website.mp4" },
+  { title: "mtpx", slug: "mtpx", year: "2025", media: "/media/MTP-website.mp4" },
+  { title: "PCA", slug: "pca", year: "2025", media: "/media/polycognitive-agent.png" },
+  { title: "Aetheria", slug: "aetheria-ai-website", year: "2025", media: "/media/aetheria-ai-chatUI.png" },
+  { title: "Polymarket", slug: "polymarket", year: "2026", media: "/media/image copy 8.png" },
+  { title: "Trading Agents", slug: "agentic-trading", year: "2025", media: "/media/agentic-trading.mp4" },
 ];
