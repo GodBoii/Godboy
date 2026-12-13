@@ -1,25 +1,19 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, CodeXml, Send } from "lucide-react";
+import { ArrowDown, ArrowUpRight, CodeXml, Cpu, GitBranch, Plane } from "lucide-react";
 import { Flight } from "@/components/Flight";
+import { Sky } from "@/components/Sky";
+import { Postcard } from "@/components/Craft";
 import { ShowreelModal } from "@/components/ShowreelModal";
-import { selectedProjects } from "@/data/projects";
+import { projects } from "@/data/projects";
 import { playgroundItems } from "@/data/site";
-import { Media } from "@/components/Media";
 
-function Birds() {
-  return (
-    <svg className="birds" viewBox="0 0 180 100" aria-hidden="true">
-      <defs>
-        <path id="gull" d="M0 0Q11 -1 18 6Q23 0 36 0Q23 4 18 12Q13 5 0 0" />
-      </defs>
-      <use href="#gull" transform="translate(12 36) rotate(-15)" />
-      <use href="#gull" transform="translate(75 15) scale(.65) rotate(12)" />
-      <use href="#gull" transform="translate(65 62) scale(.8) rotate(8)" />
-      <use href="#gull" transform="translate(118 42) scale(.48) rotate(-9)" />
-      <use href="#gull" transform="translate(148 75) scale(.34)" />
-    </svg>
-  );
-}
+const story = "I’m Prajwal Ghadge. I build AI agents that browse the web, run code, and use tools. I also design the interfaces that let people see what those agents are doing and step in when it matters.";
+const featured = new Map([["ai-os", "Aetheria"], ["mtpx", "MTPX"], ["pca", "PCA"]]);
+const stops = [
+  ["2024", "Learning Python", "My first scripts covered calculators, music recommendations and linear regression.", "simple-python-codes"],
+  ["2025", "Building agents", "I started connecting models to market data and tracking how they made decisions.", "agentic-trading"],
+  ["2026", "Designing tools", "I built MTPX so agents can call tools, stream events and pick up a session where they left off.", "mtpx"],
+];
 
 export default function Home() {
   return (
@@ -27,53 +21,80 @@ export default function Home() {
       <div className="flight-path">
         <Flight />
         <section className="opening">
-          <h1 aria-label="Prajwal Ghadge">Prajwal</h1>
-          <Birds />
+          <Sky />
+          <h1 aria-label="Prajwal Ghadge">
+            {[..."PRAJWAL"].map((letter, i) => (
+              <span key={i} aria-hidden="true" style={{ animationDelay: `${i * .085}s` }}><i style={{ animationDelay: `-${i * .67}s` }}>{letter}</i></span>
+            ))}
+          </h1>
           <div className="hero-base">
             <p><CodeXml /> AI Systems Developer</p>
             <a href="#about" aria-label="Scroll to about"><ArrowDown /></a>
             <ShowreelModal />
           </div>
         </section>
-        <section id="about" className="wrap">
-          <div>
-            <h2>About me</h2>
-            <p>I’m Prajwal Ghadge. I build AI agents and the tools they use, and share my work on GitHub as <a href="https://github.com/GodBoii">GodBoii</a>.</p>
-            <p>With Aetheria, I’m exploring how people can steer an agent as it browses the web and runs code. MTPX is the Python toolkit I built to connect models to tools.</p>
-            <Link className="action" href="/studio">More about me <ArrowUpRight /></Link>
+        <section id="about">
+          <Sky />
+          <small>About me</small>
+          <h2>Behind the<br /> <em>code.</em></h2>
+          <p className="statement">
+            <span className="sr-only">{story}</span>
+            <span aria-hidden="true">{story.split(" ").map((word, i) => (
+              <span className="word" key={i}>{[...word].map((letter, j) => <b key={j}>{letter}</b>)} </span>
+            ))}</span>
+          </p>
+          <Cpu className="chip" aria-hidden="true" />
+          <GitBranch className="branch" aria-hidden="true" />
+          <Link href="/studio">More about me <ArrowUpRight /></Link>
+        </section>
+        <section id="work">
+          <Sky />
+          <div className="wrap">
+            <div className="section-head">
+              <h2>Selected <em>craft.</em></h2>
+              <p>From a desktop AI assistant to the tools and models behind it.</p>
+            </div>
+            <div className="postcards">
+              <svg viewBox="0 0 1200 360" aria-hidden="true">
+                <path d="M0 300Q160 440 360 200T700 160T1200 45" />
+              </svg>
+              {projects.map(project => {
+                const title = featured.get(project.slug);
+                return title && <Postcard key={project.slug} project={project} title={title} />;
+              })}
+            </div>
+            <details className="experiments">
+              <summary>Playground</summary>
+              {playgroundItems.map(item => (
+                <Link href={`/work/${item.slug}`} key={item.title}>
+                  {item.title} <span>{item.year} ↗</span>
+                </Link>
+              ))}
+            </details>
+            <Link href="/work" className="archive">All projects <ArrowUpRight /></Link>
           </div>
         </section>
       </div>
-      <section id="work" className="wrap">
-        <h2>Selected work</h2>
-        <div className="postcards">
-          {selectedProjects.filter(project => project.slug !== "mtpx-documentation-frontend").map(project => (
-            <Link key={project.slug} href={`/work/${project.slug}`}>
-              <Media src={project.media} alt={project.title} />
-              <small>{project.category} · {project.year}</small>
-              <h3>{project.title}<ArrowUpRight /></h3>
-            </Link>
-          ))}
-        </div>
-        <Link className="action" href="/work">All projects <ArrowUpRight /></Link>
-      </section>
-      <section className="journey wrap">
-        <h2>Flight path</h2>
-        <ol>
-          <li><time>2024</time><Link href="/work/simple-python-codes">Python experiments</Link></li>
-          <li><time>2025</time><Link href="/work/agentic-trading">Trading agents</Link></li>
-          <li><time>2026</time><Link href="/work/mtpx">MTPX</Link><Send /></li>
-        </ol>
-      </section>
-      <section className="lab wrap">
-        <h2>Playground</h2>
-        <div>
-          {playgroundItems.map(item => (
-            <Link href={`/work/${item.slug}`} key={item.title}>
-              <Media src={item.media} alt={item.title} />
-              {item.title} · {item.year}
-            </Link>
-          ))}
+      <section className="journey">
+        <Sky />
+        <div className="wrap">
+          <small>Projects over time</small>
+          <h2>Flight path<em>.</em></h2>
+          <div className="route">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1" d="M16 0 C100 18 98 29 53 44 S-24 68 74 100" />
+            </svg>
+            <Plane aria-hidden="true" />
+          </div>
+          <ol>
+            {stops.map(([year, title, description, slug]) => (
+              <li key={year}>
+                <time>{year}</time>
+                <h3><Link href={`/work/${slug}`}>{title} <ArrowUpRight /></Link></h3>
+                <p>{description}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
     </main>
