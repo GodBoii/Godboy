@@ -1,30 +1,29 @@
 "use client";
 
-import { useEffect } from "react";
-import { X } from "lucide-react";
+import { useRef } from "react";
+import { Play, X } from "lucide-react";
 
-export function ShowreelModal({ open, onClose }: { open: boolean; onClose: () => void }) {
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [open, onClose]);
+export function ShowreelModal() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
 
-  if (!open) return null;
+  function open() {
+    dialog.current?.showModal();
+    void video.current?.play().catch(() => {
+      // Native controls remain available if autoplay is blocked.
+      video.current?.focus();
+    });
+  }
 
   return (
-    <div className="video-overlay" role="dialog" aria-modal="true" aria-label="Showreel">
-      <button className="video-close" onClick={onClose} aria-label="Close showreel">
-        <X size={18} />
+    <>
+      <button className="play" onClick={open}>
+        <span><Play fill="currentColor" size={16} /></span> Watch showreel
       </button>
-      <video src="/media/aehteriaai-website.mp4" autoPlay muted loop playsInline controls />
-    </div>
+      <dialog ref={dialog} aria-label="Aetheria showreel" onClose={() => video.current?.pause()}>
+        <form method="dialog"><button aria-label="Close showreel"><X /></button></form>
+        <video ref={video} src="/media/aehteriaai-website.mp4" preload="none" muted playsInline controls />
+      </dialog>
+    </>
   );
 }
