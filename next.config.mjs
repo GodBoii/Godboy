@@ -5,6 +5,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  devIndicators: false,
   outputFileTracingRoot: __dirname,
   eslint: {
     ignoreDuringBuilds: true,
@@ -18,3 +19,4 @@ const nextConfig = {
 };
 
 export default nextConfig;
+
