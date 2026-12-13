@@ -24,12 +24,12 @@ export function Media({ src, alt, className }: { src: string; alt: string; class
   }, [src]);
 
   return (
-    <div className={cx("media-mask", className)}>
+    <span className={cx("media-mask", className)}>
       {src.endsWith(".mp4") ? (
         <video key={src} ref={video} aria-label={alt} muted loop playsInline />
       ) : (
         <Image src={src} alt={alt} fill sizes="(max-width: 760px) 95vw, 60vw" />
       )}
-    </div>
+    </span>
   );
 }
