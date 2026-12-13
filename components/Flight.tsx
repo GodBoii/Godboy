@@ -19,15 +19,20 @@ export function Flight() {
         .to(figure.current, { rotation: 16, x: "13vw", scale: 0.75 })
         .to(figure.current, { rotation: -10, x: "24vw", scale: 0.67, y: "-7svh" });
     });
+    media.add("(prefers-reduced-motion: no-preference) and (max-width: 760px)", () => {
+      gsap.to(figure.current, {
+        y: "18svh", rotation: 12, scale: 0.65, ease: "none",
+        scrollTrigger: { trigger: ".opening", start: "top top", end: "bottom top", scrub: true },
+      });
+    });
     return () => media.revert();
   }, []);
 
   return (
     <div className="flight-track">
       <div className="flyer" ref={figure}>
-        <Image src="/media/prajwal-flight.webp" alt="Prajwal in a black trench coat and red scarf, floating in a T-pose" width={1024} height={1536} unoptimized priority />
+        <Image src="/media/prajwal-flight.webp" alt="Prajwal in a black trench coat and black sneakers, floating with his arms open" width={1024} height={1536} unoptimized priority />
       </div>
     </div>
   );
 }
-
