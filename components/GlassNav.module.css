@@ -1,0 +1,56 @@
+.bar {
+  position: fixed;
+  top: clamp(12px, 2.8svh, 28px);
+  left: 50%;
+  translate: -50%;
+  z-index: 10;
+  display: flex;
+  padding: 4px 8px;
+  border-radius: 50px;
+  font-size: clamp(14px, 1.1vw, 16px);
+  font-weight: 700;
+  color: #152c40;
+  box-shadow: 0 8px 22px #102d491f, 0 2px 4px #0a22351a;
+}
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: #e8f6ffef;
+  box-shadow: inset 1px 1.5px 1px #fffe, inset -1px -1px 1px #fff9,
+    inset 0 -4px 7px #47698936, inset 0 4px 9px #ffffff85;
+}
+@supports (backdrop-filter: blur(2px)) {
+  .bar::before {
+    background: radial-gradient(ellipse 100px 35px at var(--light, 25%) 0%, #ffffffac, transparent),
+      linear-gradient(145deg, #fcfeff96, #d0eaff87);
+    backdrop-filter: blur(12px) saturate(145%);
+  }
+  .bar[data-lens]::before { backdrop-filter: url(#rim) blur(1.4px) saturate(135%) }
+}
+.bar a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding-inline: clamp(12px, 1.6vw, 25px);
+  border-radius: inherit;
+  position: relative;
+  transition: background .22s, transform .22s;
+}
+.bar a:first-child { padding-inline: clamp(10px, 1.25vw, 20px) }
+.bar a:first-child::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  width: 1px;
+  height: 55%;
+  background: linear-gradient(transparent, #19355350, transparent);
+}
+.bar a:hover, .bar a:focus-visible { background: #fffa }
+.bar a:active { transform: scale(.92); background: #ffffffbd }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .bar::before, .bar[data-lens]::before { background: #eff8ff; backdrop-filter: none }
+}
