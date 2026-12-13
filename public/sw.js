@@ -1,4 +1,4 @@
-const CACHE_VERSION = "godboy-site-v3";
+const CACHE_VERSION = "godboy-site-v4";
 const PAGE_CACHE = `${CACHE_VERSION}-pages`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 const CORE_ROUTES = ["/", "/work", "/studio", "/contact"];
@@ -86,4 +86,3 @@ self.addEventListener("fetch", (event) => {
     );
   }
 });
-
