@@ -5,17 +5,19 @@ import { ArrowUpRight } from "lucide-react";
 import { contactOptions } from "@/data/site";
 
 export function ContactForm() {
-  const [sent, setSent] = useState(false);
+  const [draft, setDraft] = useState(false);
 
   return (
     <form
       className="contact-form"
       onSubmit={(event) => {
         event.preventDefault();
-        setSent(true);
+        const body = Array.from(new FormData(event.currentTarget), ([key, value]) => `${key}: ${value}`).join("\n");
+        setDraft(true);
+        window.location.href = `mailto:prajwalghadge2005@gmail.com?subject=Project%20inquiry&body=${encodeURIComponent(body)}`;
       }}
     >
-      <OptionGroup number="01" title="What can we do for you?" name="service" options={contactOptions.services} />
+      <OptionGroup number="01" title="What can I help with?" name="service" options={contactOptions.services} />
       <OptionGroup number="02" title="Budget in USD" name="budget" options={contactOptions.budgets} />
       <Field number="03" label="Your Name" name="name" placeholder="Enter name" required />
       <Field number="04" label="Your Email" name="email" placeholder="Enter email" type="email" required />
@@ -28,14 +30,14 @@ export function ContactForm() {
       <label className="form-row date-row">
         <span className="form-number">06</span>
         <span className="form-title">When would you like to start?</span>
-        <span className="date-shell">Select Date...<input name="start" type="date" /></span>
+        <span className="date-shell"><input name="start" type="date" /></span>
       </label>
       <OptionGroup number="07" title="Deadline?" name="deadline" options={contactOptions.deadlines} />
-      <OptionGroup number="08" title="Where did you hear about us?" name="source" options={contactOptions.sources} />
+      <OptionGroup number="08" title="Where did you find me?" name="source" options={contactOptions.sources} />
       <button className="submit-button" type="submit">
-        Send Request <ArrowUpRight size={22} />
+        Open email draft <ArrowUpRight size={22} />
       </button>
-      {sent && <p className="success">Request staged. For now this demo keeps the message local.</p>}
+      {draft && <p className="success">Send the draft in your email app. If it did not open, email prajwalghadge2005@gmail.com.</p>}
     </form>
   );
 }
