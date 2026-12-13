@@ -60,7 +60,7 @@ export function CaseModules({
         );
       })}
       <section className="case-cta wrap">
-        <Link href="/contact">Let&apos;s collaborate</Link>
+        <Link href="#contact">Let&apos;s collaborate</Link>
       </section>
       <section className="next-project wrap">
         <span>Next Project</span>
