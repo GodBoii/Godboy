@@ -21,21 +21,17 @@ html { scroll-behavior: smooth; scroll-padding-top: 94px }
 body { font: 500 18px/1.45 Instrument, sans-serif; color: var(--ink); background: var(--sky); overflow-x: clip }
 a { color: inherit; text-decoration: none }
 button, input, textarea { font: inherit; color: inherit; background: none; border: 0 }
-button, label:has(input[type=checkbox]) { cursor: pointer }
-:focus-visible, .option-pill input:focus-visible + span { outline: 3px solid #1347a5; outline-offset: 4px }
+button { cursor: pointer }
+:focus-visible { outline: 3px solid #1347a5; outline-offset: 4px }
 img, video { display: block; width: 100%; height: auto }
 svg { flex: none }
 h1, h2, h3 { font: 400 clamp(2.3rem,6vw,6rem)/1 Archivo, sans-serif; letter-spacing: -.065em; overflow-wrap: anywhere }
 h3 { font-size: clamp(1.35rem,2vw,2rem); letter-spacing: -.045em }
 .wrap { width: min(89%,1240px); margin-inline: auto }
-.action, .submit-button, .play, .hero-base p, .credits a {
+.play, .hero-base p, .credits a {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700;
 }
-.action, .submit-button {
-  border-radius: 50px; padding: 14px 24px; background: var(--ink); color: white;
-  transition: transform .2s, background .2s;
-}
-.action:hover, .submit-button:hover, .play:hover span { background: var(--accent); color: var(--ink); transform: translateY(-3px) }
+.play:hover span { background: var(--accent); color: var(--ink); transform: translateY(-3px) }
 
 .hero-base {
   position: absolute; inset: auto 5% 4svh; display: grid; grid-template-columns: 1fr auto 1fr;
@@ -86,19 +82,6 @@ main:not(.sky) section + section, .case-cta, .next-project { margin-top: 68px }
 .slider-controls, .slider-meta, .service-ledger div { display: flex; align-items: center; gap: 22px; padding-block: 18px }
 .service-ledger div { border-bottom: 1px solid var(--line); font-size: clamp(18px,2vw,30px) }
 .slider-controls button:disabled { opacity: .45; cursor: default }
-.contact-form, .contact-hero { max-width: 920px; margin-inline: auto }
-.form-row { display: block; min-width: 0; border: none; margin-bottom: 32px }
-.form-number { margin-right: 12px }
-.form-title { font-size: clamp(20px,2vw,26px); font-weight: 700 }
-.option-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px }
-.option-pill input { position: absolute; opacity: 0; width: 1px }
-.option-pill span { display: block; border: 1px solid var(--line); padding: 10px 16px; border-radius: 40px }
-.option-pill span:hover { background: white }
-.option-pill input:checked + span { background: var(--ink); color: white }
-.form-row input:not([type=checkbox]), textarea { width: 100%; padding: 16px; margin-top: 10px; border-radius: 12px; background: var(--paper); min-width: 0 }
-textarea { min-height: 140px }
-.form-helper { display: none }
-.success { margin-top: 12px; overflow-wrap: anywhere }
 @media (max-width: 950px) {
   .work-table-head, .work-client, .work-type, .floating-preview { display: none }
   .work-row { grid-template-columns: 9% minmax(0,1fr) auto }
