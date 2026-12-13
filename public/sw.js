@@ -1,4 +1,4 @@
-const CACHE_VERSION = "godboy-site-v2";
+const CACHE_VERSION = "godboy-site-v3";
 const PAGE_CACHE = `${CACHE_VERSION}-pages`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 const CORE_ROUTES = ["/", "/work", "/studio", "/contact"];
@@ -63,7 +63,7 @@ self.addEventListener("message", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;
-  if (request.method !== "GET" || !sameOrigin(request)) return;
+  if (request.headers.has("range") || request.method !== "GET" || !sameOrigin(request)) return;
 
   const url = new URL(request.url);
 
@@ -86,3 +86,4 @@ self.addEventListener("fetch", (event) => {
     );
   }
 });
+
