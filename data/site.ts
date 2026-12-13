@@ -1,7 +1,7 @@
 export const navLinks = [
   { label: "projects", href: "/work" },
   { label: "builds", href: "/studio" },
-  { label: "contact", href: "/contact" },
+  { label: "contact", href: "#contact" },
 ];
 
 export const socials = [
@@ -36,21 +36,6 @@ export const stats = [
   { label: "Builder name", value: "GodBoii" },
   { label: "Mode", value: "Solo" },
 ];
-
-export const contactOptions = {
-  services: [
-    "AI agent system",
-    "Python SDK or CLI",
-    "Protocol or tool runtime",
-    "Next.js website",
-    "Realtime dashboard",
-    "Automation prototype",
-    "Product interface",
-  ],
-  budgets: ["Under $1k", "$1k-$5k", "$5k-$10k", "$10k-$20k", "$20k+"],
-  deadlines: ["Yes", "No, I'm in no rush", "No deadline, but ASAP please"],
-  sources: ["GitHub", "LinkedIn", "X", "Instagram", "YouTube", "Other"],
-};
 
 export const studioGallery = [
   { src: "/media/Godboy.png", caption: "Godboy identity study - 2026" },
