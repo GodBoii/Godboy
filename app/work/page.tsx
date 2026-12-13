@@ -14,10 +14,10 @@ export default function WorkPage() {
     <main className="work-page wrap">
       <section className="work-top">
         <p className="eyebrow">projects</p>
-        <h1>Select work<br />2024/current</h1>
+        <h1>Project archive</h1>
       </section>
       <div className="work-table-head">
-        <span>projects</span>
+        <span>No.</span><span>Project</span>
         <span>client</span>
         <span>work type</span>
         <span>year</span>
