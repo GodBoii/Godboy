@@ -15,7 +15,6 @@
   --line: #20364740;
   --paper: #fafdff;
   --accent: #ffcf44;
-  --scene: linear-gradient(#e2f5ff99, #eaf6ff30 70%, var(--sky)), url('/media/sky.webp') center / 100% 100% no-repeat;
 }
 * { box-sizing: border-box; margin: 0; padding: 0 }
 html { scroll-behavior: smooth; scroll-padding-top: 94px }
@@ -29,36 +28,15 @@ svg { flex: none }
 h1, h2, h3 { font: 400 clamp(2.3rem,6vw,6rem)/1 Archivo, sans-serif; letter-spacing: -.065em; overflow-wrap: anywhere }
 h3 { font-size: clamp(1.35rem,2vw,2rem); letter-spacing: -.045em }
 .wrap { width: min(89%,1240px); margin-inline: auto }
-.flight-nav, .action, .submit-button, .play, .hero-base p, .credits a {
+.action, .submit-button, .play, .hero-base p, .credits a {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700;
 }
-.flight-nav {
-  position: fixed; z-index: 5; top: clamp(14px,3svh,30px); left: 50%; translate: -50%;
-  border: 1px solid white; border-radius: 99px; gap: 2px; padding: 4px 8px;
-  background: #f5fbffed; color: #192d3d; font-size: 16px;
-  box-shadow: inset 0 -3px 6px #46708b25, 0 5px 16px #193d5626;
-}
-.flight-nav a { padding: 0 clamp(11px,1.35vw,23px); display: grid; place-items: center; height: 44px; border-radius: 99px }
-.flight-nav a:hover, .slider-controls button:hover { background: var(--sky) }
 .action, .submit-button {
   border-radius: 50px; padding: 14px 24px; background: var(--ink); color: white;
   transition: transform .2s, background .2s;
 }
 .action:hover, .submit-button:hover, .play:hover span { background: var(--accent); color: var(--ink); transform: translateY(-3px) }
 
-/* The portrait travels from the name to the right of the introduction. */
-.flight-path { position: relative }
-.opening { position: relative; height: 100svh; background: var(--scene); text-align: center }
-.opening h1 {
-  position: absolute; left: 50%; top: max(98px,16svh); translate: -50%;
-  font-size: min(17.5vw,30svh); text-transform: uppercase; letter-spacing: -.085em;
-  white-space: nowrap; line-height: .83; padding-right: .085em;
-}
-.flight-track { position: absolute; inset: 0; z-index: 1; pointer-events: none }
-.flyer { position: sticky; top: 29svh; margin: 29svh auto 0; width: min(39svh,49vw) }
-.flyer img { animation: drift 5s ease-in-out infinite alternate }
-@keyframes drift { to { transform: translateY(-1.2svh) } }
-.birds { position: absolute; width: 10%; top: 47%; right: 13%; fill: #253541 }
 .hero-base {
   position: absolute; inset: auto 5% 4svh; display: grid; grid-template-columns: 1fr auto 1fr;
   align-items: center; font-size: clamp(16px,1.4vw,22px);
@@ -77,39 +55,8 @@ dialog::backdrop { background: #081322c9 }
 dialog button { position: absolute; top: 14px; right: 14px; z-index: 1 }
 dialog video { max-height: 82svh }
 body:has(dialog[open]) { overflow: hidden }
-#about { scroll-margin-top: -94px; min-height: 100svh; display: grid; align-items: center; padding-block: 8vw }
-#about > div { max-width: 52%; font-size: clamp(20px,2vw,30px); letter-spacing: -.03em }
-#about p { margin-block: 1em }
-#about p a, .case-meta a, .text-link { text-decoration: underline; text-underline-offset: 4px }
-#about .action { font-size: 18px }
-.sky { background: linear-gradient(var(--sky) 30%, #f6fbff 65%,var(--sky)) }
-#work, .journey, .lab, footer { text-align: center }
-.postcards, .lab > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 55px 5%; margin: 65px auto }
-.postcards a, .lab a {
-  display: block; text-align: left; padding: 14px 14px 24px; background: white;
-  border-radius: 6px; box-shadow: 0 12px 36px #274c6b1c; rotate: -2deg; transition: .3s;
-}
-.postcards a:nth-child(even), .lab a:nth-child(even) { rotate: 2deg }
-
-.postcards a:hover, .lab a:hover { rotate: 0deg; transform: translateY(-6px); box-shadow: 0 18px 40px #274c6b33 }
-.postcards h3 { display: flex; justify-content: space-between; gap: 10px }
-.postcards small { display: block; margin: 16px 0 6px }
 .media-mask { position: relative; overflow: hidden; background: #dce5ec; aspect-ratio: 16/9; border-radius: 10px }
 .media-mask img, .media-mask video { height: 100%; object-fit: cover }
-.journey, .lab { padding-top: clamp(95px,12vw,200px) }
-.journey ol { margin: 60px auto 0; width: min(95%,700px); text-align: left; list-style: none }
-.journey li { position: relative; display: flex; align-items: center; gap: 4%; padding: 24px 0 24px 7%; border-left: 2px dashed #637c92 }
-.journey li::before { content: ""; position: absolute; left: -9px; background: var(--accent); border: 2px solid; width: 12px; height: 12px; border-radius: 50% }
-.journey svg { fill: var(--accent) }
-.journey a { font-size: clamp(18px,3vw,36px); font-weight: 700 }
-.journey a:hover, .socials a:hover, .credits a:hover, .next-project a:hover { text-decoration: underline }
-.lab > div { grid-template-columns: repeat(3,minmax(0,1fr)); margin-bottom: 0; padding-bottom: 100px }
-.lab .media-mask { margin-bottom: 14px }
-footer { scroll-margin-top: -94px; padding: 105px 5% 24px; background: linear-gradient(var(--sky),transparent 50%),var(--scene) }
-footer img { width: min(34svh,68vw); margin: 22px auto }
-.socials, .credits { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 28px; margin-top: 32px; font-weight: 650 }
-.credits { justify-content: space-between; font-size: 15px; border-top: 1px solid var(--line); padding-top: 20px }
-
 /* Archive and project details */
 main:not(.sky) { padding-block: 140px 90px; background: linear-gradient(#b7deff, transparent 600px),var(--sky) }
 main.work-page, main.not-found { background: none }
@@ -155,13 +102,8 @@ textarea { min-height: 140px }
 @media (max-width: 950px) {
   .work-table-head, .work-client, .work-type, .floating-preview { display: none }
   .work-row { grid-template-columns: 9% minmax(0,1fr) auto }
-  .lab > div { grid-template-columns: 1fr 1fr }
 }
 @media (max-width: 760px) {
-  .flight-track { height: 100svh }
-  .flyer { position: absolute; top: max(28svh, 135px); left: 50%; translate: -50%; margin: 0; width: min(39svh,88vw) }
-  .opening h1 { top: max(90px,19svh); font-size: 17.6vw }
-  .birds { top: 35%; right: 5%; width: 15% }
   .hero-base { font-size: 14px; inset: auto 4% 3svh; grid-template-columns: auto auto; justify-content: space-between }
   .hero-base p, .play { gap: 5px }
   .hero-base { font-size: clamp(12px,3.6vw,15px) }
@@ -169,28 +111,17 @@ textarea { min-height: 140px }
   .play span { width: 30px; height: 30px }
   .play { min-height: 44px }
   .hero-base > a { display: none }
-  #about { min-height: auto; padding: 70px 0 110px }
-  #about > div { max-width: none }
-  .postcards, .case-pair, .case-text-media, .editorial-pair, .manifest { grid-template-columns: minmax(0,1fr); gap: 32px }
+  .case-pair, .case-text-media, .editorial-pair, .manifest { grid-template-columns: minmax(0,1fr); gap: 32px }
 
-  .lab > div { gap: 24px 12px }
-  .lab a { padding: 8px; font-size: 14px }
   .credits { font-size: 13px; gap: 8px }
   .socials { font-size: 16px }
-  .opening { background-size: cover, 132% 100% }
 }
 @media (max-height: 550px) {
-  .opening h1 { top: max(62px,24svh); font-size: min(17.5vw,24svh) }
-  .flight-nav { top: 6px }
-  .flyer { top: 38svh; width: 32svh }
   .hero-base { bottom: 1svh }
   .hero-base > a { visibility: hidden }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
   *, *::before, *::after { animation: none !important; transition: none !important }
-  .flight-track { height: 100svh }
   .floating-preview { display: none }
-  #about { min-height: auto; padding-block: 100px }
-  #about > div { margin-inline: auto; max-width: 850px }
 }
