@@ -1,7 +1,7 @@
-const CACHE_VERSION = "godboy-site-v5";
+const CACHE_VERSION = "godboy-site-v6";
 const PAGE_CACHE = `${CACHE_VERSION}-pages`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
-const CORE_ROUTES = ["/", "/work", "/studio", "/contact"];
+const CORE_ROUTES = ["/", "/work", "/studio"];
 
 const sameOrigin = (request) => new URL(request.url).origin === self.location.origin;
 
