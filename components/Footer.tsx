@@ -8,7 +8,7 @@ export function Footer() {
       <nav className="footer-links" aria-label="Footer navigation">
         <Link href="/work">Work</Link>
         <Link href="/studio">Studio</Link>
-        <Link href="/contact">Contact</Link>
+        <Link href="#contact">Contact</Link>
       </nav>
       <span>(c) Godboy 2026</span>
       <nav className="footer-social" aria-label="Social links">
