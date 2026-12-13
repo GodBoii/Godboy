@@ -51,6 +51,9 @@
 }
 .bar a:hover, .bar a:focus-visible { background: #fffa }
 .bar a:active { transform: scale(.92); background: #ffffffbd }
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+@media (prefers-reduced-transparency: reduce) {
+  .bar::before { background: linear-gradient(160deg, #ffffffcc, #ddf0ffb8) }
+}
+@media (prefers-contrast: more), (forced-colors: active) {
   .bar::before, .bar[data-lens]::before { background: #eff8ff; backdrop-filter: none }
 }
