@@ -213,7 +213,7 @@ footer .flock svg { fill: white }
   transition: filter .75s, -webkit-text-stroke-color .75s;
   -webkit-text-stroke: .005em #12203385;
 }
-.opening h1 span:nth-child(1) { --portrait: url('/photos/1.webp') 65% 25% / 1.48em }
+.opening h1 span:nth-child(1) { --portrait: url('/photos/mirror.webp') -.18em -.025em / .94em }
 .opening h1 span:nth-child(2) { --portrait: url('/photos/2.webp') 59% -3% / 2em }
 .opening h1 span:nth-child(3) { --portrait: url('/photos/3.webp') 54% 29% / 2.15em }
 .opening h1 span:nth-child(4) { --portrait: url('/photos/4.webp') 62% 49% / 2.4em }
