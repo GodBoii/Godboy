@@ -59,7 +59,7 @@
 .post button:hover { background: #84b4ed50 }
 .post button:active { transform: scale(.94) }
 .post {
-  width: min(94vw, 1180px, max(320px, calc((100dvh - 184px) * 16 / 9)));
+  width: min(94vw, 1180px, max(320px, calc((100dvh - 248px) * 16 / 9)));
   max-height: calc(100dvh - 24px);
   color: #f6f9ff;
   background: #101721;
@@ -72,13 +72,35 @@
 .post :focus-visible { outline-color: #f1d195; outline-offset: 1px }
 .top, .bottom { padding: 10px 14px; font-size: clamp(14px, 2vw, 18px) }
 .top strong, .bottom a { margin-right: auto }
+.caption {
+  padding: 16px 20px 10px;
+  font-size: clamp(14px, 1.2vw, 17px);
+  font-weight: 450;
+  line-height: 1.5;
+  color: #e3e9f0;
+}
+.caption strong { color: white; margin-right: 6px }
+.bottom { border-top: 1px solid #ffffff1f; margin-inline: 6px }
 .bottom span { font: 14px monospace; white-space: nowrap }
 .bottom a { font-weight: 650; min-height: 44px }
-.post img { animation: reveal .24s ease-out; object-fit: contain; max-height: calc(100dvh - 156px) }
+.post img { animation: reveal .24s ease-out; object-fit: contain; max-height: calc(100dvh - 236px) }
 @keyframes reveal { from { opacity: .35; transform: scale(.965) } }
 @media (max-width: 480px) {
+  .caption { padding: 12px }
+  .bottom { margin-inline: 0 }
   .top, .bottom, .bottom a { gap: 5px; padding-inline: 7px }
   .top strong { padding-left: 4px }
+}
+@media (max-height: 530px) and (min-width: 680px) {
+  .post { width: min(94vw, 960px) }
+  .post > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 312px;
+    grid-template-rows: auto 1fr auto;
+  }
+  .post img { grid-area: 1 / 1 / 4 / 2; height: 100%; max-height: calc(100dvh - 32px); background: #080d15 }
+  .top, .bottom { padding: 4px 8px; gap: 6px }
+  .caption { padding: 8px 14px }
 }
 @media (max-width: 700px) {
   .scene { aspect-ratio: 1.15 }
