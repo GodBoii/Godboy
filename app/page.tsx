@@ -2,13 +2,11 @@ import Link from "next/link";
 import { ArrowDown, ArrowUpRight, CodeXml, Cpu, GitBranch, Plane } from "lucide-react";
 import { Flight } from "@/components/Flight";
 import { Sky } from "@/components/Sky";
-import { Postcard } from "@/components/Craft";
+import { Craft } from "@/components/Craft";
 import { ShowreelModal } from "@/components/ShowreelModal";
-import { projects } from "@/data/projects";
 import { playgroundItems } from "@/data/site";
 
 const story = "I’m Prajwal Ghadge. I build AI agents that browse the web, run code, and use tools. I also design the interfaces that let people see what those agents are doing and step in when it matters.";
-const featured = new Map([["ai-os", "Aetheria"], ["mtpx", "MTPX"], ["pca", "PCA"]]);
 const stops = [
   ["2024", "Learning Python", "My first scripts covered calculators, music recommendations and linear regression.", "simple-python-codes"],
   ["2025", "Building agents", "I started connecting models to market data and tracking how they made decisions.", "agentic-trading"],
@@ -52,17 +50,9 @@ export default function Home() {
           <div className="wrap">
             <div className="section-head">
               <h2>Selected <em>craft.</em></h2>
-              <p>From a desktop AI assistant to the tools and models behind it.</p>
+              <p>AI workspaces, tools and live dashboards. Open a project to take a closer look.</p>
             </div>
-            <div className="postcards">
-              <svg viewBox="0 0 1200 360" aria-hidden="true">
-                <path d="M0 300Q160 440 360 200T700 160T1200 45" />
-              </svg>
-              {projects.map(project => {
-                const title = featured.get(project.slug);
-                return title && <Postcard key={project.slug} project={project} title={title} />;
-              })}
-            </div>
+            <Craft />
             <details className="experiments">
               <summary>Playground</summary>
               {playgroundItems.map(item => (
