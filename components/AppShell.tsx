@@ -1,9 +1,9 @@
-import Image from "next/image";
+import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { footerSocials } from "@/data/site";
 import { ClientCache } from "./ClientCache";
 import { GlassNav } from "./GlassNav";
-import { Sky } from "./Sky";
+import { Street } from "./Street";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   return (
@@ -12,23 +12,34 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <GlassNav />
       {children}
       <footer id="contact">
-        <Sky dusk />
         <div className="wrap">
           <div className="signoff">
             <div>
-              <small>Get in touch</small>
-              <h2>Drop me<br />a line.</h2>
-              <a href="mailto:prajwalghadge2005@gmail.com">prajwalghadge2005@gmail.com <ArrowUpRight /></a>
+              <h2>Prajwal Ghadge</h2>
+              <p>AI Systems Developer</p>
             </div>
-            <Image className="landing" src="/media/prajwal-chair.webp" alt="Prajwal seated in a tall black chair" width={1024} height={1536} unoptimized />
+            <div>
+              <small>Explore</small>
+              <Link href="/#about">About</Link>
+              <Link href="/work">Craft</Link>
+              <Link href="/studio">Studio</Link>
+            </div>
+            <div>
+              <small>Get in touch</small>
+              <a href="mailto:prajwalghadge2005@gmail.com">prajwalghadge2005@gmail.com <ArrowUpRight size={17} /></a>
+              <div className="socials">
+                {footerSocials.filter(link => !link.href.startsWith("mailto:")).map(({ label, href }) => <a key={label} href={href}>{label}</a>)}
+              </div>
+            </div>
           </div>
-          <div className="socials">
-            {footerSocials.map(({ label, href }) => <a key={label} href={href}>{label}</a>)}
-          </div>
-          <div className="credits">
-            <span>© 2026 Prajwal Ghadge</span>
+          <div className="farewell">
+            <p>See you around.</p>
             <a href="#top">Back to top <ArrowUp size={16} /></a>
           </div>
+        </div>
+        <Street />
+        <div className="wrap">
+          <div className="credits">© 2026 Prajwal Ghadge</div>
         </div>
       </footer>
     </>
