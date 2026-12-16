@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 
 const id = "G-YGNMFVRW8Q";
@@ -16,15 +16,26 @@ function gtag(..._args: unknown[]) {
   (window.dataLayer ??= []).push(arguments);
 }
 
+function subscribe(notify: () => void) {
+  window.addEventListener("storage", notify);
+  window.addEventListener("portfolio-consent", notify);
+  return () => {
+    window.removeEventListener("storage", notify);
+    window.removeEventListener("portfolio-consent", notify);
+  };
+}
+
+function readChoice() {
+  if (location.hostname !== "godboy.dpdns.org" ||
+      ("globalPrivacyControl" in navigator && navigator.globalPrivacyControl)) return undefined;
+  try { return localStorage.getItem(key); } catch { return undefined; }
+}
+
 export function PortfolioAnalytics() {
   const path = usePathname();
-  const [choice, setChoice] = useState<string | null>();
-  useEffect(() => {
-    if (location.hostname !== "godboy.dpdns.org" ||
-        ("globalPrivacyControl" in navigator && navigator.globalPrivacyControl)) return;
-    try { setChoice(localStorage.getItem(key)); } catch { return; }
-  }, []);
-
+  const saved = useSyncExternalStore(subscribe, readChoice, () => undefined);
+  const [editing, setEditing] = useState(false);
+  const choice = editing ? null : saved;
   useEffect(() => {
     if (choice !== "yes" || !/^\/(?:studio|work(?:\/[a-z0-9-]+)?)?$/.test(path)) return;
     window["ga-disable-G-YGNMFVRW8Q"] = false;
@@ -43,12 +54,12 @@ export function PortfolioAnalytics() {
 
   function save(value: "yes" | "no") {
     try { localStorage.setItem(key, value); } catch { return; }
-    setChoice(value);
+    window.dispatchEvent(new Event("portfolio-consent")); setEditing(false);
   }
   if (choice === undefined) return null;
   return (
     <aside aria-label="Analytics preferences" style={{position:"fixed", bottom:12, left:12, zIndex:9999, background:"#18181b", color:"#fff", padding:"8px 12px", borderRadius:10, maxWidth:"min(310px,90vw)", font:"13px/1.5 system-ui"}}>
-      {choice ? <button onClick={() => setChoice(null)}>Analytics settings</button> : <>
+      {choice ? <button onClick={() => setEditing(true)}>Analytics settings</button> : <>
         <p>Allow Google Analytics cookies to measure visits to this portfolio?</p>
         <button style={{marginRight:20, textDecoration:"underline"}} onClick={() => save("yes")}>Allow</button>
         <button style={{textDecoration:"underline"}} onClick={() => save("no")}>Decline</button>
