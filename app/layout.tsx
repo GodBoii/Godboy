@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./sky.css";
 import { AppShell } from "@/components/AppShell";
-import { resolveSky, storageKey } from "@/lib/sky";
+import { localPeriod } from "@/lib/sky";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://godboy.vercel.app"),
@@ -67,9 +67,6 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  icons: {
-    icon: "/favicon.svg",
-  },
 };
 
 export default function RootLayout({
@@ -79,9 +76,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: `(() => {
-          let choice = null;
-          try { choice = localStorage.getItem("${storageKey}") } catch {}
-          document.documentElement.dataset.sky = (${resolveSky.toString()})(choice, new Date().getHours()).sky;
+          document.documentElement.dataset.sky = (${localPeriod.toString()})(new Date()).sky;
         })()` }} />
       </head>
       <body>
