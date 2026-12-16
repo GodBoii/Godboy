@@ -154,16 +154,19 @@
 .route { position: absolute; width: 40%; height: 77%; right: 0; bottom: 0 }
 .route svg:first-child { width: 100%; height: 100%; fill: none; stroke: #556a82; stroke-width: .35; stroke-dasharray: .006 .008 }
 .route svg:last-child { position: absolute; inset: 0 auto auto 0; width: 42px; height: 42px; fill: white; translate: -50% -50%; left: 16%; top: 0; transform: rotate(64deg) }
-footer { background: linear-gradient(#233e59,#0c1727 90%); color: white; padding: 110px 0 26px }
-footer .weather { opacity: .22 }
-footer .flock svg { fill: white }
-.signoff { display: grid; grid-template-columns: 1.35fr 1fr; align-items: center }
-.signoff h2 { font-size: min(11vw,170px); margin: 18px 0 36px }
-.signoff a { width: fit-content; display: flex; font-size: clamp(16px,1.6vw,26px) }
-.landing { width: min(42svh,90%); margin-inline: auto; filter: drop-shadow(0 16px 10px #09111fa3) }
-.socials, .credits { display: flex; flex-wrap: wrap; gap: 16px 28px; font-weight: 650; margin-top: 32px }
-.credits { justify-content: space-between; padding-top: 20px; border-top: 1px solid #fff4; font-size: 14px }
+footer { background: #070707; color: #fafafa; padding: 100px 0 22px }
+.signoff { display: grid; grid-template-columns: 1fr .76fr 1.25fr; gap: 32px }
+.signoff h2 { font-size: clamp(27px, 3vw, 44px); margin-bottom: 10px }
+.signoff small, .signoff p, .credits { color: #bdbdbd }
+.signoff small { display: block; margin-bottom: 8px }
+.signoff a { font-size: 16px; min-height: 38px; margin-right: 14px; font-weight: 550 }
+.socials { display: flex; flex-wrap: wrap }
+.farewell { display: flex; align-items: center; justify-content: space-between; margin-top: 48px }
+.farewell p { font-size: clamp(30px, 4vw, 62px); letter-spacing: -.055em; font-weight: 600 }
+.farewell a { display: flex; gap: 6px; align-items: center; font-size: 15px; min-height: 44px }
+.credits { margin-top: 20px; font-size: 14px }
 @media (max-width: 900px) {
+  .signoff { grid-template-columns: 1fr; gap: 24px }
   .flight-track { height: 100svh }
   .flyer { position: absolute; top: 30svh; left: 50%; translate: -50%; margin: 0 }
   .opening h1 { top: max(84px,20svh) }
@@ -184,10 +187,9 @@ footer .flock svg { fill: white }
   .chip, .branch, .postcards > svg { display: none }
   .journey ol { margin-left: 0; width: 76% }
   .route { width: 20% }
-  .signoff { grid-template-columns: 1fr; gap: 32px }
-  .signoff h2 { font-size: 18vw }
-  .landing { width: min(62vw,300px) }
-  .socials, .credits { font-size: 14px; gap: 12px 18px }
+
+  .signoff a { font-size: 14px; margin-right: 12px }
+  .farewell { flex-wrap: wrap; gap: 14px }
   .weather i:nth-child(1) { left: -55% }
   .weather i:nth-child(2) { right: -60% }
   .hero-base p, .play { font-size: clamp(9px,2.5vw,13px); letter-spacing: .02em }
