@@ -29,8 +29,6 @@ export function Flight() {
         gsap.from(heading, { opacity: 0, y: 38, duration: .8, ease: "power3.out",
           scrollTrigger: { trigger: heading, start: "top 95%" } });
       }
-      gsap.from(".stamp", { opacity: 0, y: 70, stagger: .12, duration: .8, ease: "power3.out",
-        scrollTrigger: { trigger: ".postcards", start: "top 90%" } });
       const path = document.querySelector<SVGPathElement>(".route path");
       const plane = document.querySelector<SVGSVGElement>(".route svg:last-child");
       if (path && plane) {
