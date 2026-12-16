@@ -1,0 +1,73 @@
+.scene {
+  --width: max(100vw, 850px);
+  position: relative;
+  overflow: clip;
+  background: #fafaf8;
+  height: calc(var(--width) * .395);
+  margin-top: 38px;
+}
+.scene strong {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  translate: -50%;
+  font: 400 16.8vw/1 Archivo, sans-serif;
+  letter-spacing: -.075em;
+  color: #e4e4e2;
+}
+.throne {
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  bottom: 4%;
+  height: 92%;
+  width: auto;
+  filter: grayscale(1) drop-shadow(0 4px 3px #0002);
+}
+.far, .near {
+  --size: calc(var(--width) * .119);
+  position: absolute;
+  bottom: 13%;
+  left: calc(-1 * var(--size));
+  width: calc(var(--width) + 2 * var(--size));
+  height: calc(var(--size) * 4 / 3);
+}
+.near {
+  --size: calc(var(--width) * .17);
+  bottom: -19%;
+  scale: -1 1;
+}
+.walker {
+  position: absolute;
+  bottom: 0;
+  width: var(--size);
+  height: 100%;
+  left: 0;
+  animation: cross linear infinite;
+}
+.walker span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: bottom center;
+  background: url('/media/pedestrians.webp') no-repeat;
+  background-size: 400% 300%;
+  clip-path: inset(1% 2% 4%);
+  animation: step ease-in-out infinite;
+}
+@keyframes cross {
+  from { transform: translateX(-100%) }
+  to { transform: translateX(calc(var(--width) + var(--size))) }
+}
+@keyframes step {
+  0%, 100% { transform: translateY(1%) rotate(.45deg) }
+  50% { transform: translateY(-1.6%) rotate(-.45deg) }
+}
+@media (max-width: 700px) {
+  .scene strong { top: 5% }
+  .throne { height: 84% }
+}
+.far { mask-image: linear-gradient(black 74%, transparent 97%) }
+@media (prefers-reduced-motion: reduce) {
+  .walker { left: var(--start) }
+}
