@@ -127,9 +127,6 @@ main:not(.sky) section + section, .case-cta, .next-project { margin-top: 68px }
   font-variant-numeric: tabular-nums;
   transition: background .2s;
 }
-.sky-control:hover { background: #ffffff42 }
-.sky-control:focus-within { outline: 2px solid currentColor }
-.sky-control select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer }
 .t-icon { display: flex }
 .t-icon svg { width: 19px; height: 19px }
 @media (max-width: 510px) {
@@ -171,4 +168,51 @@ main:not(.sky) section + section, .case-cta, .next-project { margin-top: 68px }
 
 @media (prefers-reduced-motion: reduce) {
   .t-icon-swap .t-icon { transition: none !important; }
+}
+.sky-picker { position: relative; display: flex }
+.sky-control > svg { transition: transform .25s }
+.sky-control[aria-expanded=true] > svg { transform: rotate(180deg) }
+.sky-options {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: -6px;
+  width: 204px;
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+  padding: 7px;
+  border-radius: 26px;
+  font-size: 15px;
+  background: linear-gradient(135deg,#fff9,transparent 60%), #e6f4ffe0;
+  backdrop-filter: blur(22px) saturate(145%);
+  box-shadow: inset 1px 1px 2px #fffe, inset -1px -2px 4px #7196b76b, 0 14px 36px #071b382b;
+  transform-origin: top right;
+  transition: opacity .25s, transform .25s cubic-bezier(.22,1,.36,1);
+}
+.sky-options[inert] {
+  opacity: 0;
+  transform: translateY(-5px) scale(.97);
+  pointer-events: none;
+  transition-duration: .15s;
+}
+[data-sky="Afternoon"] .sky-options { background-color: #ffe9ccee }
+[data-sky="Night"] .sky-options {
+  background: linear-gradient(145deg,#344862ed,#0b1a30ed);
+  box-shadow: inset 0 1px 2px #effaff8c, inset 0 -1px 3px #96c8ff55, 0 14px 36px #0004;
+}
+.sky-options button {
+  display: grid;
+  grid-template-columns: 20px 1fr 18px;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 14px;
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+}
+.sky-options button[aria-pressed=true] { background: #6ba5d72b }
+.sky-options button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px }
+.sky-options p { font-size: 12px; font-weight: 600; text-align: center; margin: 10px 0 6px }
+@media (prefers-reduced-transparency: reduce) {
+  .sky-options { backdrop-filter: none; background: #edf6ff }
+  [data-sky="Night"] .sky-options { background: #182943 }
 }
