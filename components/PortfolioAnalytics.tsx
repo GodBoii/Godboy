@@ -1,0 +1,58 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+
+const id = "G-YGNMFVRW8Q";
+const key = "public-analytics-v1";
+declare global {
+  interface Window {
+    dataLayer?: IArguments[];
+    "ga-disable-G-YGNMFVRW8Q"?: boolean;
+  }
+}
+
+function gtag(..._args: unknown[]) {
+  (window.dataLayer ??= []).push(arguments);
+}
+
+export function PortfolioAnalytics() {
+  const path = usePathname();
+  const [choice, setChoice] = useState<string | null>();
+  useEffect(() => {
+    if (location.hostname !== "godboy.dpdns.org" ||
+        ("globalPrivacyControl" in navigator && navigator.globalPrivacyControl)) return;
+    try { setChoice(localStorage.getItem(key)); } catch { return; }
+  }, []);
+
+  useEffect(() => {
+    if (choice !== "yes" || !/^\/(?:studio|work(?:\/[a-z0-9-]+)?)?$/.test(path)) return;
+    window["ga-disable-G-YGNMFVRW8Q"] = false;
+    if (!document.getElementById(id)) {
+      gtag("js", new Date());
+      gtag("config", id, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false });
+      const script = document.createElement("script");
+      script.id = id;
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+      document.head.append(script);
+    }
+    gtag("event", "page_view", { send_to: id, page_location: location.origin + path, page_referrer: "" });
+    return () => { window["ga-disable-G-YGNMFVRW8Q"] = true; };
+  }, [choice, path]);
+
+  function save(value: "yes" | "no") {
+    try { localStorage.setItem(key, value); } catch { return; }
+    setChoice(value);
+  }
+  if (choice === undefined) return null;
+  return (
+    <aside aria-label="Analytics preferences" style={{position:"fixed", bottom:12, left:12, zIndex:9999, background:"#18181b", color:"#fff", padding:"8px 12px", borderRadius:10, maxWidth:"min(310px,90vw)", font:"13px/1.5 system-ui"}}>
+      {choice ? <button onClick={() => setChoice(null)}>Analytics settings</button> : <>
+        <p>Allow Google Analytics cookies to measure visits to this portfolio?</p>
+        <button style={{marginRight:20, textDecoration:"underline"}} onClick={() => save("yes")}>Allow</button>
+        <button style={{textDecoration:"underline"}} onClick={() => save("no")}>Decline</button>
+      </>}
+    </aside>
+  );
+}
