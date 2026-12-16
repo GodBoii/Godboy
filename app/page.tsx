@@ -4,7 +4,6 @@ import { Flight } from "@/components/Flight";
 import { Sky } from "@/components/Sky";
 import { Craft } from "@/components/Craft";
 import { ShowreelModal } from "@/components/ShowreelModal";
-import { playgroundItems } from "@/data/site";
 
 const story = "I’m Prajwal Ghadge. I build AI agents that browse the web, run code, and use tools. I also design the interfaces that let people see what those agents are doing and step in when it matters.";
 const stops = [
@@ -53,15 +52,14 @@ export default function Home() {
               <p>AI workspaces, tools and live dashboards. Open a project to take a closer look.</p>
             </div>
             <Craft />
-            <details className="experiments">
-              <summary>Playground</summary>
-              {playgroundItems.map(item => (
-                <Link href={`/work/${item.slug}`} key={item.title}>
-                  {item.title} <span>{item.year} ↗</span>
-                </Link>
-              ))}
-            </details>
-            <Link href="/work" className="archive">All projects <ArrowUpRight /></Link>
+            <Link href="/work" className="archive">
+              <svg aria-hidden="true" viewBox="0 0 210 74" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M6 60V10h5V5h54v5h6v5h126v5h5v10" />
+                <path d="M3 63h5V29h5v-5h193v9h-4v16h-4v15h-5v5H8v-5H3Z" />
+                <path d="M82 10h36m6 0h5m5 0h5" />
+              </svg>
+              <span>All projects <ArrowUpRight size={17} /></span>
+            </Link>
           </div>
         </section>
       </div>
