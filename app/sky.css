@@ -112,36 +112,12 @@
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 .chip, .branch { position: absolute; width: 5.4vw; height: auto; stroke-width: 1.3; rotate: -14deg; left: 10%; top: 43%; fill: #fff4d3; animation: levitate 3s ease-in-out infinite alternate }
 .branch { top: 79%; left: 80%; rotate: 22deg; fill: #9cbce8 }
-#about a, .archive, .detail a, .signoff a { display: inline-flex; gap: 9px; align-items: center; font-weight: 700; min-height: 44px }
+#about a, .archive, .signoff a { display: inline-flex; gap: 9px; align-items: center; font-weight: 700; min-height: 44px }
 #about a { margin-top: 28px }
 .sky a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 5px }
 #work, .journey { padding: max(120px,16svh) 0 9svh; min-height: 100svh }
 .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px }
 .section-head p { width: 320px; color: #364359; font-size: clamp(18px,1.6vw,24px) }
-.postcards { position: relative; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3.5%; margin: 105px 0 88px }
-.postcards > svg { position: absolute; width: 106%; left: -3%; top: 15%; fill: none; stroke: #587791; stroke-dasharray: 3 7 }
-.stamp { position: relative; --stock: #ffdb76; --angle: -4deg }
-.stamp:nth-of-type(2) { --stock: #a8cfef; --angle: 3deg; top: -38px }
-.stamp:nth-of-type(3) { --stock: #c8d3c5; --angle: -3deg; top: 24px }
-.postcard {
-  display: block; width: 100%; padding: 4.2%;
-  background: #fffdf6; text-align: left; position: relative;
-  transform: rotate(var(--angle)); transition: transform .35s, box-shadow .35s;
-  box-shadow: 0 16px 30px #1b3a542b, 0 2px 4px #15395216;
-}
-.postcard::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: repeating-linear-gradient(-45deg,var(--stock) 0 10px,transparent 10px 20px) }
-.postcard:is(:hover,:focus-visible) { transform: translateY(-13px) rotate(0deg); box-shadow: 0 26px 40px #1b3a5438 }
-.postcard .media-mask { border-radius: 0; aspect-ratio: 1.48 }
-.caption { display: flex; align-items: center; justify-content: space-between; margin-top: 5%; font-size: clamp(24px,2.8vw,44px); line-height: 1; letter-spacing: -.05em; font-weight: 700 }
-.caption small { display: block; margin-bottom: 6px; font-size: clamp(10px,.8vw,13px) }
-.caption svg { background: var(--stock); border-radius: 50%; width: 44px; height: 44px; padding: 10px }
-.detail { background: #fffdf6; width: min(940px,92vw); border-radius: 4px; color: var(--ink) }
-.detail > div { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; padding: 20px; align-items: center }
-.detail .media-mask { aspect-ratio: 1.25; border-radius: 0 }
-.detail h3 { font-size: 42px; margin-block: 12px }
-.detail p { margin-bottom: 20px }
-.detail a { margin-right: 16px }
-.detail form { position: absolute; inset: 0 0 auto; z-index: 1 }
 .experiments { float: right; width: min(360px,45%); font-weight: 700 }
 .experiments summary { cursor: pointer; text-align: right; line-height: 44px }
 .experiments a { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding: 12px 0 }
@@ -175,16 +151,12 @@ footer { background: #070707; color: #fafafa; padding: 100px 0 22px }
   .chip { left: 3% }
   .section-head { display: block }
   .section-head p { margin-top: 20px; max-width: 90% }
-  .detail > div { grid-template-columns: 1fr }
-  .detail .media-mask { aspect-ratio: 2 }
   .hero-base { font-size: 12px }
   .flock { left: 72%; top: 40%; width: 100px }
 }
 @media (max-width: 700px) {
-  .postcards { grid-template-columns: 1fr; width: min(95%,400px); margin: 50px auto; gap: 36px }
-  .stamp:nth-of-type(n) { top: 0 }
   .statement { max-width: 90vw }
-  .chip, .branch, .postcards > svg { display: none }
+  .chip, .branch { display: none }
   .journey ol { margin-left: 0; width: 76% }
   .route { width: 20% }
 
@@ -259,8 +231,8 @@ body { transition: background-color .85s, color .85s }
 [data-sky="Night"] main { --horizon: #1e385d }
 [data-sky="Night"] :focus-visible { outline-color: #ffd58e }
 [data-sky="Night"] :is(.journey p, .section-head p, .sky em) { color: #c9dcf6 }
-[data-sky="Night"] :is(.postcard, dialog, .play, .hero-base > a:hover) { --ink: #14151a }
-[data-sky="Night"] :is(.postcard, .hero-base > a:hover) { color: var(--ink) }
+[data-sky="Night"] :is(dialog, .play, .hero-base > a:hover) { --ink: #14151a }
+[data-sky="Night"] :is(.hero-base > a:hover) { color: var(--ink) }
 [data-sky="Night"] .play span { background: #eff6ff; color: #14151a }
 [data-sky="Night"] .opening h1 i {
   -webkit-text-stroke-color: #deedffab;
