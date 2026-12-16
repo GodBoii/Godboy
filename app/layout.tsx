@@ -1,3 +1,4 @@
+import { PortfolioAnalytics } from "@/components/PortfolioAnalytics";
 import type { Metadata } from "next";
 import "./globals.css";
 import "./sky.css";
@@ -5,7 +6,7 @@ import { AppShell } from "@/components/AppShell";
 import { localPeriod } from "@/lib/sky";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://godboy.vercel.app"),
+  metadataBase: new URL("https://godboy.dpdns.org"),
   title: {
     default: "Prajwal Ghadge | AI Systems, Agents & Protocols",
     template: "%s | Prajwal Ghadge",
@@ -81,6 +82,7 @@ export default function RootLayout({
       </head>
       <body>
         <AppShell>{children}</AppShell>
+        <PortfolioAnalytics />
       </body>
     </html>
   );
