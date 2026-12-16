@@ -201,3 +201,105 @@ footer .flock svg { fill: white }
   .flight-track { height: 100svh }
 
 }
+
+/* Keep the photographic fill inside each floating glyph, including its overhang. */
+.opening h1 i {
+  padding-right: .09em;
+  margin-right: -.09em;
+  background: linear-gradient(#13233f2b, #08162860), var(--portrait) no-repeat #152237;
+  background-clip: text;
+  color: transparent;
+  filter: saturate(.68) contrast(1.1);
+  transition: filter .75s, -webkit-text-stroke-color .75s;
+  -webkit-text-stroke: .005em #12203385;
+}
+.opening h1 span:nth-child(1) { --portrait: url('/photos/1.webp') 65% 25% / 1.48em }
+.opening h1 span:nth-child(2) { --portrait: url('/photos/2.webp') 59% -3% / 2em }
+.opening h1 span:nth-child(3) { --portrait: url('/photos/3.webp') 54% 29% / 2.15em }
+.opening h1 span:nth-child(4) { --portrait: url('/photos/4.webp') 62% 49% / 2.4em }
+.opening h1 span:nth-child(5) { --portrait: url('/photos/5.webp') 39% 40% / 2.1em }
+.opening h1 span:nth-child(6) { --portrait: url('/photos/6.webp') 46% 5% / 1.2em }
+.opening h1 span:nth-child(7) { --portrait: url('/photos/7.webp') 61% 48% / 2.5em }
+@media (hover:hover) and (pointer:fine) {
+  .opening h1 span:hover i { filter: saturate(1) brightness(1.28) }
+}
+@media (forced-colors: active) {
+  .opening h1 i { color: CanvasText }
+}
+
+.sky { position: relative; isolation: isolate }
+.sky::before, .sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease-in-out;
+}
+.sky::before {
+  background: linear-gradient(#95bddf, #ffe0bc 10%, #ffba87 22%, #ffe3cd 48%, #fff1dc);
+}
+.sky::after {
+  background: radial-gradient(ellipse 85% 14% at 55% 15%, #35507e, transparent),
+    linear-gradient(#060f24, #162c50 22%, #0b1932 60%, #152a46);
+}
+[data-sky="Afternoon"] { --sky: #ffe5cd }
+[data-sky="Afternoon"] .sky::before, [data-sky="Night"] .sky::after { opacity: 1 }
+[data-sky="Night"] {
+  --sky: #0c1930;
+  --paper: #203959;
+  --line: #cbdfff57;
+  --ink: #eef6ff;
+  color-scheme: dark;
+}
+body { transition: background-color .85s, color .85s }
+[data-sky="Night"] main { --horizon: #1e385d }
+[data-sky="Night"] :focus-visible { outline-color: #ffd58e }
+[data-sky="Night"] :is(.journey p, .section-head p, .sky em) { color: #c9dcf6 }
+[data-sky="Night"] :is(.postcard, dialog, .play, .hero-base > a:hover) { --ink: #14151a }
+[data-sky="Night"] :is(.postcard, .hero-base > a:hover) { color: var(--ink) }
+[data-sky="Night"] .play span { background: #eff6ff; color: #14151a }
+[data-sky="Night"] .opening h1 i {
+  -webkit-text-stroke-color: #deedffab;
+  filter: brightness(1.28) drop-shadow(0 0 .055em #afceff47);
+}
+.sky .weather i { transition: filter 1s, translate 1.25s cubic-bezier(.2,.7,.3,1) }
+[data-sky="Afternoon"] .sky .weather i { filter: sepia(.55) saturate(1.55) hue-rotate(-18deg); translate: 3vw 3vh }
+[data-sky="Night"] .sky .weather i { filter: brightness(.48) sepia(.45) hue-rotate(175deg) saturate(2); translate: -4vw 5vh }
+[data-sky="Night"] .flock svg { fill: #bbcfee }
+.opening .weather::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 21%, #fff 1px, transparent 1.6px) 0 0 / 183px 151px,
+    radial-gradient(circle at 77% 52%, #cbe4ff 1px, transparent 1.4px) 0 0 / 257px 233px,
+    radial-gradient(circle at 31% 65%, #fff9 .6px, transparent 1px) 0 0 / 93px 107px;
+  opacity: 0;
+  transition: opacity 1s;
+}
+[data-sky="Night"] .opening .weather::before { opacity: .85 }
+.opening .weather::after {
+  content: "";
+  position: absolute;
+  top: 11%;
+  right: 13%;
+  width: clamp(34px, 6vmin, 90px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fffef1;
+  box-shadow: 0 0 35px 12px #fffacaab, 0 0 95px 52px #fff8c455;
+  transition: transform 1.2s cubic-bezier(.22,.8,.32,1), box-shadow .9s;
+}
+[data-sky="Afternoon"] .opening .weather::after {
+  transform: translate(-66vw, 1svh) scale(1.24);
+  box-shadow: 0 0 32px 12px #fff7aa, 0 0 105px 75px #ffad5466;
+}
+[data-sky="Night"] .opening .weather::after {
+  transform: translate(-4vw, 2svh) rotate(-28deg);
+  box-shadow: inset -10px -5px 0 #aac5ed, 0 0 34px #daeeffad, 0 0 95px 22px #80a7ff47;
+}
+@media (max-height: 570px) {
+  .opening .weather::after { display: none }
+}
