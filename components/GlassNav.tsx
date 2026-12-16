@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { Origami } from "lucide-react";
+import { SkyControl } from "./SkyControl";
 import styles from "./GlassNav.module.css";
 
 // Encode the inward normal of the pill in red and green. A neutral 128
@@ -60,10 +60,11 @@ export function GlassNav() {
         const rect = event.currentTarget.getBoundingClientRect();
         event.currentTarget.style.setProperty("--light", (event.clientX - rect.left) + "px");
       }}>
-        <Link href="/#top" aria-label="Prajwal Ghadge home"><Origami size={23} strokeWidth={1.8} /></Link>
+        <Link href="/#top" aria-label="Prajwal Ghadge home"><span className="profile-photo" /></Link>
         <Link href="/#about">About</Link>
         <Link href="/#work">Craft</Link>
         <a href="#contact">DM</a>
+        <SkyControl />
       </nav>
     </header>
   );
