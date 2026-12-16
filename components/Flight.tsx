@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { createFlightArt } from "@/lib/flightArt";
+import { measureFlight } from "@/lib/flightPath";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -29,41 +31,49 @@ export function Flight() {
         gsap.from(heading, { opacity: 0, y: 38, duration: .8, ease: "power3.out",
           scrollTrigger: { trigger: heading, start: "top 95%" } });
       }
-      const path = document.querySelector<SVGPathElement>(".route path");
-      const plane = document.querySelector<SVGSVGElement>(".route svg:last-child");
-      if (path && plane) {
-        const length = path.getTotalLength();
-        const place = (progress: number) => {
-          const distance = progress * length;
-          const point = path.getPointAtLength(distance);
-          const before = path.getPointAtLength(distance - .2);
-          const after = path.getPointAtLength(distance + .2);
-          const angle = Math.atan2(after.y - before.y, after.x - before.x);
-          plane.style.left = point.x + "%";
-          plane.style.top = point.y + "%";
-          plane.style.transform = `rotate(${angle + Math.PI / 4}rad)`;
+      const hero = figure.current;
+      const sky = hero?.closest<HTMLElement>(".sky");
+      const portrait = hero?.querySelector("img");
+      const canvas = sky?.querySelector<HTMLCanvasElement>(".flight-art");
+      const path = sky?.querySelector<SVGPathElement>(".route path");
+      if (!sky || !hero || !portrait || !canvas || !path) return;
+
+      const poses = new window.Image();
+      const cloud = new window.Image();
+      poses.src = "/media/prajwal-poses.webp";
+      cloud.src = "/media/cloud.webp";
+      let cancelled = false;
+      let trigger: ScrollTrigger | undefined;
+      void Promise.all([portrait.decode(), poses.decode(), cloud.decode()]).then(() => {
+        if (cancelled) return;
+        const draw = createFlightArt(canvas, portrait, poses, cloud);
+        if (!draw) return;
+        let position = measureFlight(sky, hero, path);
+        const render = (self: ScrollTrigger) => {
+          if (!position) return;
+          const { x, y, size, angle, pose, land } = position(self.progress * (self.end - self.start));
+          draw(pose);
+          canvas.style.transform = `translate3d(${x}px,${y}px,0) rotate(${angle}deg) scale(${size / canvas.height}) translate(-50%,-50%)`;
+          canvas.style.setProperty("--lift", `${-1.4 * (1 - land)}svh`);
+          sky.toggleAttribute("data-flying", true);
         };
-        const route = ScrollTrigger.create({
-          trigger: ".route", start: "top 85%", end: "bottom 36%",
-          onUpdate: self => place(self.progress),
+        trigger = ScrollTrigger.create({
+          trigger: sky, start: "top top", end: "bottom top",
+          onUpdate: render,
+          onRefresh: self => {
+            position = measureFlight(sky, hero, path);
+            render(self);
+          },
         });
-        place(route.progress);
-      }
-      gsap.from(".landing", { opacity: 0, y: -65, scale: .8,
-        scrollTrigger: { trigger: "footer", start: "top 80%", end: "top 25%", scrub: true } });
-    });
-    media.add("(prefers-reduced-motion: no-preference) and (min-width: 901px)", () => {
-      const fly = gsap.timeline({
-        scrollTrigger: { trigger: ".flight-path", start: "top top", end: "bottom bottom", scrub: true },
-        defaults: { ease: "sine.inOut" },
+        render(trigger);
+      }).catch(error => {
+        if (!cancelled) console.warn("Flight unavailable, keeping the original portrait", error);
       });
-      fly.to(figure.current, { x: "39vw", y: "-20svh", scale: .44, rotation: -25, duration: .7 })
-        .to(figure.current, { y: "-8svh", rotation: 20, duration: .47 })
-        .to(figure.current, { y: "-44svh", scale: .23, rotation: 46, opacity: 0, duration: .54 });
-    });
-    media.add("(prefers-reduced-motion: no-preference) and (max-width: 900px)", () => {
-      gsap.to(figure.current, { y: "23svh", rotation: 19, scale: .53,
-        scrollTrigger: { trigger: ".opening", start: "top top", end: "bottom top", scrub: true } });
+      return () => {
+        cancelled = true;
+        trigger?.kill();
+        sky.removeAttribute("data-flying");
+      };
     });
     return () => {
       visibility.disconnect();
@@ -74,8 +84,9 @@ export function Flight() {
   return (
     <div className="flight-track">
       <div className="flyer" ref={figure}>
-        <Image src="/media/prajwal-flight.webp" alt="Prajwal in a black trench coat and black sneakers, floating with his arms open" width={1024} height={1536} unoptimized priority />
+        <Image src="/media/prajwal-flight.webp" alt="Prajwal in a black trench coat and black sneakers, in flight" width={1024} height={1536} unoptimized priority />
       </div>
+      <canvas className="flight-art" aria-hidden="true" />
     </div>
   );
 }
