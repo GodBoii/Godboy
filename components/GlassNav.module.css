@@ -57,3 +57,16 @@
 @media (prefers-contrast: more), (forced-colors: active) {
   .bar::before, .bar[data-lens]::before { background: #eff8ff; backdrop-filter: none }
 }
+.bar { transition: color .7s }
+.bar::before { transition: background-color .7s, box-shadow .7s }
+:global([data-sky="Afternoon"]) .bar::before { background-color: #ffe4bc }
+:global([data-sky="Night"]) .bar { color: #f4f8ff }
+:global([data-sky="Night"]) .bar::before {
+  background-image: linear-gradient(160deg, #c7deff24, transparent);
+  background-color: #102039dc;
+  box-shadow: inset 0 1px 2px #e1f3ff85, inset 0 -2px 6px #8ebdff33;
+}
+:global([data-sky="Night"]) .bar a:is(:hover,:focus-visible) { background: #ffffff30 }
+@media (max-width: 380px) {
+  .bar a, .bar a:first-child { padding-inline: 7px }
+}
