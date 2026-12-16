@@ -112,7 +112,7 @@ main:not(.sky) section + section, .case-cta, .next-project { margin-top: 68px }
   width: 36px;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #253745 url('/photos/1.webp') 37% 26% / 285% auto;
+  background: #253745 url('/photos/mirror.webp') 49% 43% / 135% auto;
   box-shadow: 0 0 0 2px #fff9;
 }
 .sky-control {
