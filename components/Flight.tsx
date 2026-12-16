@@ -21,8 +21,8 @@ export function Flight() {
       const text = gsap.utils.toArray<HTMLElement>(".statement b");
       gsap.timeline({
         scrollTrigger: { trigger: ".statement", start: "top 88%", end: "bottom 80%", scrub: .35 },
-      }).fromTo(text, { color: "#506379", webkitTextStrokeWidth: "0px" },
-        { color: "#131820", webkitTextStrokeWidth: ".7px", stagger: .012, duration: .12 }, 0)
+      }).fromTo(text, { opacity: .72, webkitTextStrokeWidth: "0px" },
+        { opacity: 1, webkitTextStrokeWidth: ".7px", stagger: .012, duration: .12 }, 0)
         .fromTo(text, { yPercent: 0 }, { yPercent: -6, duration: .08,
           stagger: { each: .012, repeat: 1, yoyo: true } }, 0);
       for (const heading of gsap.utils.toArray<HTMLElement>(".sky h2, footer h2")) {
