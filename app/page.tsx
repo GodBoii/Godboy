@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, CodeXml, Cpu, GitBranch, Plane } from "lucide-react";
+import { ArrowDown, CodeXml, Cpu, GitBranch, Plane } from "lucide-react";
 import { Flight } from "@/components/Flight";
 import { Sky } from "@/components/Sky";
 import { Craft } from "@/components/Craft";
@@ -42,7 +42,7 @@ export default function Home() {
           </p>
           <Cpu className="chip" aria-hidden="true" />
           <GitBranch className="branch" aria-hidden="true" />
-          <Link href="/studio">More about me <ArrowUpRight /></Link>
+          <Link href="/studio">More about me <code aria-hidden="true">{"-->"}</code></Link>
         </section>
         <section id="work">
           <Sky />
@@ -58,7 +58,7 @@ export default function Home() {
                 <path d="M3 63h5V29h5v-5h193v9h-4v16h-4v15h-5v5H8v-5H3Z" />
                 <path d="M82 10h36m6 0h5m5 0h5" />
               </svg>
-              <span>All projects <ArrowUpRight size={17} /></span>
+              <span>All projects <code aria-hidden="true">{"-->"}</code></span>
             </Link>
           </div>
         </section>
@@ -78,7 +78,7 @@ export default function Home() {
             {stops.map(([year, title, description, slug]) => (
               <li key={year}>
                 <time>{year}</time>
-                <h3><Link href={`/work/${slug}`}>{title} <ArrowUpRight /></Link></h3>
+                <h3><Link href={`/work/${slug}`}>{title} <code aria-hidden="true">{"-->"}</code></Link></h3>
                 <p>{description}</p>
               </li>
             ))}
