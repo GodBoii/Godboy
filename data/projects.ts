@@ -220,7 +220,7 @@ export const projects: Project[] = [
     accent: "#ff3928",
     media: media.godboy,
     repoUrl: "https://github.com/GodBoii/Godboy",
-    liveUrl: "https://godboy.vercel.app",
+    liveUrl: "https://godboy.dpdns.org",
   },
   {
     slug: "portfolio",
