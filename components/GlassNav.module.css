@@ -49,8 +49,6 @@
   height: 55%;
   background: linear-gradient(transparent, #19355350, transparent);
 }
-.bar a:hover, .bar a:focus-visible { background: #fffa }
-.bar a:active { transform: scale(.92); background: #ffffffbd }
 @media (prefers-reduced-transparency: reduce) {
   .bar::before { background: linear-gradient(160deg, #ffffffcc, #ddf0ffb8) }
 }
@@ -66,7 +64,38 @@
   background-color: #102039dc;
   box-shadow: inset 0 1px 2px #e1f3ff85, inset 0 -2px 6px #8ebdff33;
 }
-:global([data-sky="Night"]) .bar a:is(:hover,:focus-visible) { background: #ffffff30 }
 @media (max-width: 380px) {
   .bar a, .bar a:first-child { padding-inline: 7px }
+}
+
+.bar :is(a, button) { position: relative; border-radius: 32px; isolation: isolate }
+.bar :is(a, button)::before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(ellipse 38px 14px at var(--glint, 32%) 2%, #ffffff9e, transparent),
+    linear-gradient(155deg, #fff2, transparent 52%, #81c2ff26);
+  box-shadow: inset 0 1px 1px #ffffffe0, inset 0 -1px 2px #c5e6ffaf,
+    inset 2px 0 3px #fff5, inset -2px -3px 5px #16395933, 0 3px 9px #0d233624;
+  backdrop-filter: blur(3px) saturate(160%);
+  opacity: 0;
+  transform: scale(.92);
+  transition: opacity .18s, transform .3s cubic-bezier(.2,.9,.3,1.2);
+}
+.bar[data-lens] :is(a, button)::before {
+  backdrop-filter: url(#button-rim) blur(.6px) saturate(155%);
+}
+.bar :is(a, button):is(:focus-visible,:active,[aria-expanded=true],[aria-pressed=true])::before {
+  opacity: 1;
+  transform: scale(1);
+}
+@media (hover: hover) {
+  .bar :is(a, button):hover::before { opacity: 1; transform: scale(1) }
+}
+.bar :is(a, button):active { transform: scale(.96) }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .bar[data-lens] :is(a,button)::before { backdrop-filter: none; background: #689fd533 }
 }
