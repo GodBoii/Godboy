@@ -46,7 +46,6 @@
 .sky section:not(.opening) .weather { mask-image: linear-gradient(transparent,black 18%,black 82%,transparent) }
 .sky section:nth-child(odd) .weather { transform: scaleX(-1) }
 
-.flight-path { position: relative }
 .opening { height: 100svh; text-align: center; overflow: clip }
 .opening h1 {
   position: absolute;
@@ -75,9 +74,13 @@
   from { transform: translateY(-.031em) rotate(-.6deg) }
   to { transform: translateY(.031em) rotate(.6deg) }
 }
-.flight-track { position: absolute; inset: 0; z-index: 2; pointer-events: none }
-.flyer { position: sticky; top: 34svh; width: min(39svh, 87vw); margin: 34svh auto 0 }
-.flyer img { animation: levitate 3.6s ease-in-out infinite alternate; filter: drop-shadow(0 7px 5px #243f5436) }
+.flight-track { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: clip }
+.flyer { position: absolute; top: 34svh; left: 50%; translate: -50%; width: min(39svh, 87vw) }
+.flyer img, .flight-art { animation: drift 3.6s ease-in-out infinite alternate; filter: drop-shadow(0 7px 5px #243f5436) }
+@keyframes drift { to { translate: 0 var(--lift, -1.4svh) } }
+.flight-art { position: absolute; inset: 0 auto auto 0; transform-origin: 0 0; visibility: hidden }
+[data-flying] .flight-art { visibility: visible }
+[data-flying] .flyer, [data-flying] .route svg:last-child, [data-flying] .branch { opacity: 0 }
 @keyframes levitate { to { transform: translateY(-1.6svh) rotate(.8deg) } }
 .hero-base p, .play, .sky small, footer small, .journey time {
   font: 600 clamp(11px,.92vw,14px)/1.4 ui-monospace, monospace;
@@ -161,8 +164,7 @@ footer { background: #070707; color: #fafafa; padding: 100px 0 22px }
 .credits { margin-top: 20px; font-size: 14px }
 @media (max-width: 900px) {
 
-  .flight-track { height: 100svh }
-  .flyer { position: absolute; top: 30svh; left: 50%; translate: -50%; margin: 0 }
+  .flyer { top: 30svh }
   .opening h1 { top: max(84px,20svh) }
   .statement { max-width: 77vw }
   .branch { left: 90% }
@@ -190,9 +192,16 @@ footer { background: #070707; color: #fafafa; padding: 100px 0 22px }
   .opening h1 { top: max(72px,24svh); font-size: min(17vw,27svh) }
   .flyer { top: 37svh; width: 33svh }
 }
-@media (prefers-reduced-motion: reduce) {
-  .flight-track { height: 100svh }
-
+@media (prefers-reduced-motion: no-preference) and (max-width: 900px) {
+  #about, #work { padding-top: 210px }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 700px) {
+  .journey ol { width: 69% }
+  .route { right: 5%; width: 14% }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 901px) {
+  .section-head { padding-right: 16vw }
+  .section-head p { flex-shrink: 0; width: min(23vw, 320px) }
 }
 
 /* Keep the photographic fill inside each floating glyph, including its overhang. */
