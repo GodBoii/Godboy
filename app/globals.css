@@ -54,7 +54,7 @@ body:has(dialog[open]) { overflow: hidden }
 .media-mask { position: relative; overflow: hidden; background: #dce5ec; aspect-ratio: 16/9; border-radius: 10px }
 .media-mask img, .media-mask video { height: 100%; object-fit: cover }
 /* Archive and project details */
-main:not(.sky) { padding-block: 140px 90px; background: linear-gradient(#b7deff, transparent 600px),var(--sky) }
+main:not(.sky) { padding-block: 140px 90px; background: linear-gradient(var(--horizon, #b7deff), transparent 600px) }
 main.work-page, main.not-found { background: none }
 main:not(.sky) h1 { margin: 12px 0 48px; font-size: clamp(2.5rem,7vw,7rem) }
 .eyebrow, .work-table-head, .module-caption, .case-meta span { font-size: 14px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700 }
@@ -107,4 +107,68 @@ main:not(.sky) section + section, .case-cta, .next-project { margin-top: 68px }
   html { scroll-behavior: auto }
   *, *::before, *::after { animation: none !important; transition: none !important }
   .floating-preview { display: none }
+}
+.profile-photo {
+  width: 36px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #253745 url('/photos/1.webp') 37% 26% / 285% auto;
+  box-shadow: 0 0 0 2px #fff9;
+}
+.sky-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 120px;
+  border-radius: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  transition: background .2s;
+}
+.sky-control:hover { background: #ffffff42 }
+.sky-control:focus-within { outline: 2px solid currentColor }
+.sky-control select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer }
+.t-icon { display: flex }
+.t-icon svg { width: 19px; height: 19px }
+@media (max-width: 510px) {
+  .sky-control { min-width: 44px; gap: 1px }
+  .sky-control > span:nth-child(2) { display: none }
+}
+
+:root {
+  --icon-swap-dur: 250ms;
+  --icon-swap-blur: 2px;
+  --icon-swap-start-scale: 0.25;
+  --icon-swap-ease: ease-in-out;
+}
+
+.t-icon-swap {
+  position: relative;
+  display: inline-grid;
+}
+.t-icon-swap .t-icon {
+  grid-area: 1 / 1;
+  transition:
+    opacity   var(--icon-swap-dur) var(--icon-swap-ease),
+    filter    var(--icon-swap-dur) var(--icon-swap-ease),
+    transform var(--icon-swap-dur) var(--icon-swap-ease);
+  will-change: opacity, filter, transform;
+}
+.t-icon-swap[data-state="a"] .t-icon[data-icon="a"],
+.t-icon-swap[data-state="b"] .t-icon[data-icon="b"] {
+  opacity: 1;
+  filter: blur(0);
+  transform: scale(1);
+}
+.t-icon-swap[data-state="a"] .t-icon[data-icon="b"],
+.t-icon-swap[data-state="b"] .t-icon[data-icon="a"] {
+  opacity: 0;
+  filter: blur(var(--icon-swap-blur));
+  transform: scale(var(--icon-swap-start-scale));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-icon-swap .t-icon { transition: none !important; }
 }
