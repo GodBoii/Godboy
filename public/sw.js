@@ -1,4 +1,4 @@
-const CACHE_VERSION = "godboy-site-v6";
+const CACHE_VERSION = "godboy-site-v7";
 const PAGE_CACHE = `${CACHE_VERSION}-pages`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 const CORE_ROUTES = ["/", "/work", "/studio"];
@@ -67,7 +67,7 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
 
-  if (url.pathname.startsWith("/_next/") || url.pathname.startsWith("/media/")) {
+  if (url.pathname.startsWith("/_next/") || url.pathname.startsWith("/media/") || url.pathname.startsWith("/photos/")) {
     event.respondWith(
       caches.match(request).then((cached) => {
         if (cached) return cached;
