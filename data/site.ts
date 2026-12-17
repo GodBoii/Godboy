@@ -1,6 +1,36 @@
+import { projects } from "./projects";
+
+export type FocusArea = {
+  number: string;
+  title: string;
+  subtitle: string;
+  summary: string;
+  links: Array<{ label: string; href: string; external?: boolean }>;
+};
+
+export type AboutFact = {
+  label: string;
+  value: string;
+};
+
+export type StackGroup = {
+  group: string;
+  items: string;
+};
+
+export type Principle = {
+  title: string;
+  body: string;
+};
+
+export type Milestone = {
+  year: string;
+  summary: string;
+};
+
 export const navLinks = [
   { label: "projects", href: "/work" },
-  { label: "builds", href: "/studio" },
+  { label: "about", href: "/studio" },
   { label: "contact", href: "#contact" },
 ];
 
@@ -18,41 +48,96 @@ export const footerSocials = [
   { label: "Email", href: "mailto:prajwalghadge2005@gmail.com" },
 ];
 
-export const services = [
-  "AI-OS and agent systems",
-  "Model-tool protocols",
-  "Python SDKs and CLIs",
-  "Next.js product websites",
-  "Realtime dashboards",
-  "Automation prototypes",
-  "Supabase-backed apps",
-  "Motion-led interfaces",
+export const aboutFacts: AboutFact[] = [
+  { label: "Based in", value: "Navi Mumbai, India" },
+  { label: "Handle", value: "@GodBoii" },
+  { label: "Primary focus", value: "Aetheria AI & Trading" },
+  { label: "Public archive", value: `${projects.length} projects since 2024` },
 ];
 
-export const stats = [
-  { label: "GitHub since", value: "2022" },
-  { label: "Public repos", value: "27" },
-  { label: "Current focus", value: "AI-OS" },
-  { label: "Builder name", value: "GodBoii" },
-  { label: "Mode", value: "Solo" },
+export const focusAreas: FocusArea[] = [
+  {
+    number: "01",
+    title: "Aetheria AI (AI-OS)",
+    subtitle: "Personal agent assistant for desktop, web, and mobile",
+    summary:
+      "Built to handle real tasks on a computer or phone instead of stopping at chat. Across an Electron desktop app, a PWA web client, and Capacitor Android/iOS apps backed by Python, Flask, Socket.IO, Redis, and Docker sandboxes, Aetheria manages coding workspaces, server and local browsers, desktop screen and input control, file vaults, slide and video rendering, scheduled runs, and on-device offline models.",
+    links: [
+      { label: "AI-OS project", href: "/work/ai-os" },
+      { label: "Web & mobile client", href: "/work/aetheria-ai-website" },
+      { label: "aetheriaai.online", href: "https://aetheriaai.online", external: true },
+    ],
+  },
+  {
+    number: "02",
+    title: "Autonomous Trading Systems",
+    subtitle: "Indian stock market & crypto markets",
+    summary:
+      "Trading software that separates continuous market discovery from multi-agent evaluation and execution. For Indian equities (PolyCognition on BSE/NSE via DhanHQ), background scanners filter liquidity, volatility, relative volume, and VWAP setups before running technical, order-book, catalyst, and risk checks. For crypto (TradeCognition on Delta Exchange and Binance), the stack covers options and spot workflows, strategy replay, chart-vision evaluation, and live risk controls.",
+    links: [
+      { label: "PolyCognition", href: "https://www.polycognition.online/", external: true },
+      { label: "TradeCognition", href: "https://www.tradecognition.online/", external: true },
+      { label: "Delta Exchange build", href: "/work/delta-exchange-option-trade" },
+    ],
+  },
+  {
+    number: "03",
+    title: "Protocols, Research & Tooling",
+    subtitle: "Runtimes and infrastructure underneath",
+    summary:
+      "Supporting tools built around the main products: MTPX (a Python SDK, CLI, and TUI on PyPI for explicit model-tool contracts, session stores, and MCP transports), PCA (PyTorch transformer experiments with GQA/RoPE, Lightning Attention, MLA, and MoE routing), God's Eye (a Go security scanner and Earth console), Touchline, and Ubuntu Control for operating self-hosted Docker stacks over SSH and Cloudflare Tunnels.",
+    links: [
+      { label: "MTPX", href: "/work/mtpx" },
+      { label: "PCA research", href: "/work/pca" },
+      { label: "All projects", href: "/work" },
+    ],
+  },
 ];
 
-export const studioGallery = [
-  { src: "/media/Godboy.png", caption: "Godboy identity study - 2026" },
-  { src: "/media/image copy 7.png", caption: "AI interface fragments - 2026" },
-  { src: "/media/prajwal.png", caption: "Prajwal maker portrait - 2026" },
-  { src: "/media/aetheria-ai-chatUI.png", caption: "Aetheria agent console - 2025" },
-  { src: "/media/polcognitive-agent.png", caption: "Polycognitive reasoning surface - 2025" },
-  { src: "/media/image copy 4.png", caption: "Protocol notes in motion - 2025" },
-  { src: "/media/image copy 5.png", caption: "Runtime UI exploration - 2025" },
-  { src: "/media/image copy 8.png", caption: "Open-source launch scraps - 2025" },
-].map((item) => item.src.includes("polcognitive") ? { ...item, src: "/media/polycognitive-agent.png" } : item);
+export const aboutPrinciples: Principle[] = [
+  {
+    title: "End-to-end builds",
+    body: "I prefer owning the vertical slice from backend APIs, sandboxes, and database schemas up to desktop shells, mobile bridges, and interfaces.",
+  },
+  {
+    title: "Inspectable autonomy",
+    body: "Whether an agent is editing a codebase, controlling a window, or sizing a trade, every tool call, state change, and risk limit stays visible and stoppable.",
+  },
+  {
+    title: "Tested against real runs",
+    body: "I rely on historical market replays, sandboxed checks, server logs, and production telemetry rather than static prompt demos.",
+  },
+];
 
-export const playgroundItems = [
-  { title: "AI-OS", slug: "ai-os", year: "2026", media: "/media/aehteriai-ppt-website.mp4" },
-  { title: "mtpx", slug: "mtpx", year: "2025", media: "/media/MTP-website.mp4" },
-  { title: "PCA", slug: "pca", year: "2025", media: "/media/polycognitive-agent.png" },
-  { title: "Aetheria", slug: "aetheria-ai-website", year: "2025", media: "/media/aetheria-ai-chatUI.png" },
-  { title: "Polymarket", slug: "polymarket", year: "2026", media: "/media/image copy 8.png" },
-  { title: "Trading Agents", slug: "agentic-trading", year: "2025", media: "/media/agentic-trading.mp4" },
+export const stackGroups: StackGroup[] = [
+  {
+    group: "Agents & Backend",
+    items: "Python, Flask, FastAPI, Socket.IO, Agno, MTPX, PyTorch, Docker, Redis, Playwright",
+  },
+  {
+    group: "Frontend & Native",
+    items: "TypeScript, Next.js, React, Electron, Capacitor (Android / iOS), Three.js, GSAP",
+  },
+  {
+    group: "Data, Infra & Markets",
+    items: "Supabase, PostgreSQL, Convex, Go, Cloudflare Tunnels, DhanHQ, Delta Exchange, Binance",
+  },
+];
+
+export const timelineNotes: Milestone[] = [
+  {
+    year: "2024",
+    summary:
+      "Started publishing Python code on GitHub—early trading scripts, regression exercises, and voice-routed LLM utilities.",
+  },
+  {
+    year: "2025",
+    summary:
+      "Built the first AI-OS and Aetheria architecture, connecting language models to sandboxes, browsers, and persistent memory.",
+  },
+  {
+    year: "2026",
+    summary:
+      "Published mtpx to PyPI, expanded Aetheria across desktop and mobile with local inference, and built autonomous trading systems for Indian equities and crypto.",
+  },
 ];
