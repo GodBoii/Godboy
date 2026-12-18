@@ -3,6 +3,7 @@ import { ArrowUp } from "lucide-react";
 import { ContactPost } from "./ContactPost";
 import { ClientCache } from "./ClientCache";
 import { GlassNav } from "./GlassNav";
+import { PortfolioAnalytics } from "./PortfolioAnalytics";
 import { Street } from "./Street";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -31,7 +32,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
         <Street />
         <div className="wrap">
-          <div className="credits">© 2026 Prajwal Ghadge</div>
+          <div className="credits">
+            © 2026 Prajwal Ghadge{" "}
+            <PortfolioAnalytics />
+          </div>
         </div>
       </footer>
     </>
