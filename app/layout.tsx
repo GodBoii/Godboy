@@ -1,4 +1,3 @@
-import { PortfolioAnalytics } from "@/components/PortfolioAnalytics";
 import type { Metadata } from "next";
 import "./globals.css";
 import "./sky.css";
@@ -82,7 +81,6 @@ export default function RootLayout({
       </head>
       <body>
         <AppShell>{children}</AppShell>
-        <PortfolioAnalytics />
       </body>
     </html>
   );
