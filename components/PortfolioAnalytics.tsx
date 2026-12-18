@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 
 const id = "G-YGNMFVRW8Q";
@@ -57,13 +58,19 @@ export function PortfolioAnalytics() {
     window.dispatchEvent(new Event("portfolio-consent")); setEditing(false);
   }
   if (choice === undefined) return null;
-  return (
+  if (choice === "yes" || choice === "no") {
+    return (
+      <button type="button" style={{ minHeight: 32, textDecoration: "underline" }} onClick={() => setEditing(true)}>
+        Analytics settings
+      </button>
+    );
+  }
+  return createPortal(
     <aside aria-label="Analytics preferences" style={{position:"fixed", bottom:12, left:12, zIndex:9999, background:"#18181b", color:"#fff", padding:"8px 12px", borderRadius:10, maxWidth:"min(310px,90vw)", font:"13px/1.5 system-ui"}}>
-      {choice ? <button onClick={() => setEditing(true)}>Analytics settings</button> : <>
-        <p>Allow Google Analytics cookies to measure visits to this portfolio?</p>
-        <button style={{marginRight:20, textDecoration:"underline"}} onClick={() => save("yes")}>Allow</button>
-        <button style={{textDecoration:"underline"}} onClick={() => save("no")}>Decline</button>
-      </>}
-    </aside>
+      <p>Allow Google Analytics cookies to measure visits to this portfolio?</p>
+      <button style={{marginRight:20, textDecoration:"underline"}} onClick={() => save("yes")}>Allow</button>
+      <button style={{textDecoration:"underline"}} onClick={() => save("no")}>Decline</button>
+    </aside>,
+    document.body
   );
 }
