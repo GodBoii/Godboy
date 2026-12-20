@@ -158,6 +158,13 @@ footer { background: #070707; color: #fafafa; padding: 100px 0 22px }
 .signoff small { display: block; margin: 42px 0 8px }
 .signoff > div > a { font-size: 16px; min-height: 38px; margin-right: 14px; font-weight: 550 }
 
+.footer-resume { margin-top: 16px; }
+.footer-resume a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid #777; border-radius: 7px; font-size: 15px; font-weight: 600; }
+.footer-resume a:hover, .footer-resume a:focus-visible { background: #faf9f5; border-color: #faf9f5; color: #151515; text-decoration: none; }
+.footer-resume a:focus-visible { outline-color: #ffcf44; }
+.footer-resume .format { color: #c5c5c5; font: 600 11px/1 ui-monospace, monospace; letter-spacing: .07em; }
+.footer-resume a:is(:hover, :focus-visible) .format { color: #535353; }
+
 .farewell { display: flex; align-items: center; justify-content: space-between; margin-top: 48px }
 .farewell p { font-size: clamp(30px, 4vw, 62px); letter-spacing: -.055em; font-weight: 600 }
 .farewell a { display: flex; gap: 6px; align-items: center; font-size: 15px; min-height: 44px }

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Prajwal Ghadge">
+  <meta name="description" content="Prajwal Ghadge's one-page résumé: Aetheria AI, Python agent tooling, and transformer research. Read, print, or download the PDF.">
+  <title>Prajwal Ghadge | AI Systems Developer</title>
+  <style>
+    @font-face { font-family: Instrument; src: url("./fonts/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+    :root { color-scheme: light; --ink: #192426; --muted: #445457; --accent: #174e53; --rule: #aabbb9; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: #e9edeb; color: var(--ink); font: 12pt/1.46 Arial, sans-serif; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .16em; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #087483; outline-offset: 3px; }
+    .reader-tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .35rem 1rem; padding: .55rem clamp(.8rem, 4vw, 4rem); background: #fcfbf7; border-bottom: 1px solid var(--rule); color: var(--ink); font: 600 .91rem/1.3 Instrument, Arial, sans-serif; }
+    .reader-tools > strong { letter-spacing: -.025em; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem .5rem; }
+    .actions a, .actions button { display: inline-flex; align-items: center; min-height: 42px; border: 1px solid transparent; padding: .3rem .55rem; background: none; color: inherit; font: inherit; text-decoration: none; cursor: pointer; }
+    .actions :is(a,button):hover { text-decoration: underline; text-underline-offset: .25em; }
+    .actions .download { padding-inline: .9rem; border-radius: .4rem; background: #163e42; color: #fff; }
+    #pdf-pane iframe { display: block; width: 100%; height: calc(100vh - 4rem); height: calc(100dvh - 4rem); min-height: 22rem; border: 0; }
+    .sheet { width: min(210mm, calc(100% - 2rem)); margin: 1.5rem auto; padding: 17mm 18mm 15mm; background: white; box-shadow: 0 2px 16px #263c391b; }
+    h1,h2,h3,p,ul,address { margin: 0; }
+    h1,h2,h3,.role,.when { font-family: Instrument, Arial, sans-serif; }
+    h1 { font-size: 35pt; line-height: 1.02; font-weight: 700; letter-spacing: -.055em; }
+    .role { margin-top: 1.7mm; color: var(--accent); font-size: 16pt; line-height: 1.16; font-weight: 600; letter-spacing: -.025em; }
+    address { margin-top: 3mm; font-size: 9.8pt; font-style: normal; color: var(--muted); }
+    .links { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem 1rem; }
+    .links + .links { margin-top: .35mm; }
+    .intro { margin-top: 4mm; }
+    .section { margin-top: 8mm; }
+    h2 { padding-bottom: 1.25mm; border-bottom: 1px solid var(--rule); color: var(--accent); font-size: 10.5pt; line-height: 1.2; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .section > .entry { margin-top: 4.4mm; }
+    .entry-head { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem .8rem; flex-wrap: wrap; }
+    h3 { font-size: 14pt; line-height: 1.2; font-weight: 700; letter-spacing: -.023em; }
+    .when, .kind { color: var(--muted); font-size: 9.5pt; }
+    .byline { margin-top: .6mm; color: var(--muted); font-size: 10pt; }
+    .entry p:not(.byline) { margin-top: 1mm; }
+    ul { padding-left: 4.7mm; margin-top: 2mm; }
+    li+li { margin-top: 1.5mm; }
+    li::marker { color: var(--accent); }
+    .skills p { margin-top: 1.2mm; }
+    .skills p:first-of-type { margin-top: 2.8mm; }
+    .skills b { color: var(--ink); }
+    @media (max-width: 650px) {
+      .reader-tools { padding: .35rem .65rem; }
+      .reader-tools > strong { width: 100%; }
+      .actions { column-gap: .18rem; }
+      .actions a, .actions button { padding-inline: .45rem; }
+      .sheet { width: 100%; padding: 1.75rem 1.05rem 2.2rem; margin: 0 auto; box-shadow: none; }
+      h1 { font-size: clamp(29pt, 9vw, 35pt); }
+      .section { margin-top: 1.6rem; }
+    }
+    @page { size: A4; margin: 0; }
+    @media print {
+      html, body, main { margin: 0; padding: 0; background: white; }
+      .reader-tools, #pdf-pane { display: none !important; }
+      .sheet, .sheet[hidden] { display: block !important; width: auto; margin: 0; padding: 17mm 18mm 15mm; box-shadow: none; }
+      h1 { font-size: 35pt; }
+      .section { margin-top: 8mm; }
+      h2,h3 { break-after: avoid; }
+      .entry, .skills { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="reader-tools" aria-label="Résumé actions">
+    <strong>Prajwal Ghadge · Résumé</strong>
+    <div class="actions">
+      <button type="button" id="toggle" aria-controls="sheet pdf-pane" hidden>Text view</button>
+      <a id="original" href="./Prajwal-Ghadge-Resume.pdf">Open PDF</a>
+      <button type="button" id="print" hidden>Print</button>
+      <a class="download" href="./Prajwal-Ghadge-Resume.pdf" download="Prajwal-Ghadge-Resume.pdf">Download PDF</a>
+    </div>
+  </nav>
+  <main>
+    <div id="pdf-pane" hidden></div>
+    <article class="sheet" id="sheet" aria-labelledby="name">
+      <header>
+        <h1 id="name">Prajwal Ghadge</h1>
+        <p class="role">AI Systems Developer</p>
+        <address>
+          <div class="links"><span>Navi Mumbai, India</span><a href="mailto:prajwalghadge2005@gmail.com">prajwalghadge2005@gmail.com</a></div>
+          <div class="links"><a href="https://godboy.dpdns.org/">godboy.dpdns.org</a><a href="https://github.com/GodBoii">github.com/GodBoii</a><a href="https://www.linkedin.com/in/prajwal-ghadge-44a1a1242/">LinkedIn</a></div>
+        </address>
+        <p class="intro">I build AI assistants that work with files and tools, from the Python code that runs each task to the desktop and mobile interfaces that show what happened.</p>
+      </header>
+      <section class="section" aria-labelledby="experience">
+        <h2 id="experience">Experience</h2>
+        <div class="entry">
+          <div class="entry-head"><h3>Aetheria AI</h3><span class="when">Project: 2025–present</span></div>
+          <p class="byline">Founder &amp; Developer · <a href="https://aetheriaai.online/">aetheriaai.online</a></p>
+          <ul>
+            <li>Built an Electron desktop client and a Python backend shared by the web and mobile apps. Released Aetheria for Windows, Linux, and Android.</li>
+            <li>Connected local folders and browser tools to coding sessions. Streamed tool activity over Socket.IO so users can follow each step live or revisit it in chat history.</li>
+            <li>Added PowerPoint previews and speaker-note editing so users can revise a deck in the workspace before exporting an editable .pptx file.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="section" aria-labelledby="projects">
+        <h2 id="projects">Selected projects</h2>
+        <div class="entry">
+          <div class="entry-head"><h3>MTPX</h3><span class="kind">Python SDK &amp; CLI · <a href="https://pypi.org/project/mtpx/">PyPI</a></span></div>
+          <p>Published a Python toolkit for agents that call external tools. Developers can swap model providers, run tool calls in dependency order, and save sessions to JSON or PostgreSQL.</p>
+        </div>
+        <div class="entry">
+          <div class="entry-head"><h3>Progressive Cognitive Architecture</h3><span class="kind">PyTorch · <a href="https://github.com/GodBoii/Polymathic-Cognitive-Architecture-PCA-/">GitHub</a></span></div>
+          <p>Combined grouped-query, linear, and latent attention in a PyTorch transformer prototype. Tracked which experts each pass selected in a recursive mixture-of-experts block.</p>
+        </div>
+        <div class="entry">
+          <div class="entry-head"><h3>PolyCognition</h3><span class="kind">Equities research · <a href="https://github.com/GodBoii/agentic-trading">GitHub</a></span></div>
+          <p>Separated stock screening from agent review in an Indian equities dashboard. It filters stocks by liquidity and relative volume and records the market context behind each assessment.</p>
+        </div>
+      </section>
+      <section class="section skills" aria-labelledby="skills">
+        <h2 id="skills">Technical skills</h2>
+        <p><b>Languages &amp; ML:</b> Python, TypeScript, PyTorch</p>
+        <p><b>Interfaces:</b> React, Next.js, Electron, Capacitor</p>
+        <p><b>Backend &amp; data:</b> Flask, Socket.IO, Docker, PostgreSQL, Redis</p>
+      </section>
+    </article>
+  </main>
+  <script>
+    (() => {
+      const pane = document.querySelector("#pdf-pane");
+      const sheet = document.querySelector("#sheet");
+      const toggle = document.querySelector("#toggle");
+      const print = document.querySelector("#print");
+      const original = document.querySelector("#original");
+      print.hidden = false;
+      print.addEventListener("click", () => window.print());
+      if (!navigator.pdfViewerEnabled) return;
+      const setView = (pdf) => {
+        // Create the native reader only when needed. The semantic article is also the PDF's print source.
+        if (pdf && !pane.firstElementChild) {
+          const frame = document.createElement("iframe");
+          frame.title = "Prajwal Ghadge résumé PDF";
+          frame.src = original.href + "#view=FitH";
+          pane.append(frame);
+        }
+        pane.hidden = !pdf;
+        sheet.hidden = pdf;
+        toggle.textContent = pdf ? "Text view" : "PDF view";
+      };
+      toggle.hidden = false;
+      toggle.addEventListener("click", () => setView(pane.hidden));
+      setView(window.matchMedia("(min-width: 48rem)").matches);
+    })();
+  </script>
+</body>
+</html>

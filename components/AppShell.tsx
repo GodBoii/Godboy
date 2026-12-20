@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, ArrowUpRight, FileText } from "lucide-react";
 import { ContactPost } from "./ContactPost";
 import { ClientCache } from "./ClientCache";
 import { GlassNav } from "./GlassNav";
@@ -22,6 +22,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Link href="/#about">About</Link>
               <Link href="/work">Craft</Link>
               <Link href="/studio">Studio</Link>
+              <div className="footer-resume">
+                <a href="/resume.html" target="_blank" rel="noopener noreferrer">
+                  <FileText size={17} aria-hidden="true" />
+                  View résumé <span className="format">PDF</span>
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </div>
             </div>
             <ContactPost />
           </div>
