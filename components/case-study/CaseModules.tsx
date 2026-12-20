@@ -1,70 +1,43 @@
-import Link from "next/link";
-import type { CaseModule, Project } from "@/lib/types";
-import { Media } from "@/components/Media";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import type { ProjectEvidence } from "@/lib/types";
+import styles from "./CaseStudy.module.css";
 
-export function CaseModules({
-  modules,
-  nextProject,
-}: {
-  modules: CaseModule[];
-  nextProject: Project;
-}) {
+export function CaseModules({ evidence }: { evidence: ProjectEvidence }) {
   return (
     <>
-      {modules.map((module, index) => {
-        if (module.type === "full") {
-          return (
-            <section className="case-module wrap" key={index}>
-              <Media src={module.media} alt={module.caption} className="case-full" />
-              <p className="module-caption">01 / {module.caption}</p>
-            </section>
-          );
-        }
-        if (module.type === "pair") {
-          return (
-            <section className="case-pair wrap" key={index}>
-              <Media src={module.left} alt={module.caption} />
-              <Media src={module.right} alt={module.caption} />
-              <p className="module-caption">02 03 / {module.caption}</p>
-            </section>
-          );
-        }
-        if (module.type === "textMedia") {
-          return (
-            <section className={`case-text-media wrap ${module.align}`} key={index}>
-              <div>
-                <p className="eyebrow">process</p>
-                <h2>{module.title}</h2>
-                <p>{module.body}</p>
-              </div>
-              <Media src={module.media} alt={module.title} />
-            </section>
-          );
-        }
-        if (module.type === "quote") {
-          return (
-            <section className="case-quote wrap" key={index}>
-              <blockquote>{module.quote}</blockquote>
-            </section>
-          );
-        }
-        return (
-          <section className="case-stats wrap" key={index}>
-            {module.items.map((item) => (
-              <div key={item.label}>
-                <strong>{item.value}</strong>
-                <span>{item.label}</span>
-              </div>
-            ))}
-          </section>
-        );
-      })}
-      <section className="case-cta wrap">
-        <Link href="#contact">Let&apos;s collaborate</Link>
-      </section>
-      <section className="next-project wrap">
-        <span>Next Project</span>
-        <Link href={`/work/${nextProject.slug}`}>{nextProject.title}</Link>
+      {evidence.image ? (
+        <figure className={styles.figure}>
+          <div className={styles.visual}>
+            <Image src={evidence.image} alt={evidence.alt} fill sizes="(max-width: 1300px) 89vw, 1240px" priority />
+          </div>
+          <figcaption>
+            <div className={styles.captionBar}>
+              <span>{evidence.kind}</span>
+              <a href={evidence.image} target="_blank" rel="noreferrer" aria-label="Open full-size project image in a new tab">
+                Full-size image <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </div>
+            <p>{evidence.caption}</p>
+          </figcaption>
+        </figure>
+      ) : (
+        <aside className={styles.empty}><strong>Repository note</strong><p>{evidence.caption}</p></aside>
+      )}
+      <section className={styles.detail} aria-labelledby="case-example">
+        <div>
+          <p className={styles.label}>Project example</p>
+          <h2 id="case-example">{evidence.exampleTitle}</h2>
+          <p className={styles.example}>{evidence.example}</p>
+        </div>
+        <aside className={styles.sources} aria-labelledby="case-sources">
+          <h3 id="case-sources">Source notes</h3>
+          <ul>{evidence.sources.map(source => (
+            <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">
+              <span>{source.label}</span><ArrowUpRight size={16} aria-hidden="true" />
+            </a></li>
+          ))}</ul>
+        </aside>
       </section>
     </>
   );

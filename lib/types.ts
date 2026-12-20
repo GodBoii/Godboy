@@ -7,20 +7,19 @@ export type Project = {
   year: string;
   category: string;
   awards: string[];
-  excerpt: string;
-  timeframe: string;
-  role: string;
-  tags: string[];
-  accent: string;
-  media: string;
-  video?: string;
   repoUrl?: string;
   liveUrl?: string;
 };
 
-export type CaseModule =
-  | { type: "full"; media: string; caption: string }
-  | { type: "pair"; left: string; right: string; caption: string }
-  | { type: "textMedia"; align: "left" | "right"; title: string; body: string; media: string }
-  | { type: "quote"; quote: string }
-  | { type: "stats"; items: Array<{ value: string; label: string }> };
+export type ProjectEvidence = {
+  summary: string;
+  exampleTitle: string;
+  example: string;
+  kind: string;
+  alt: string;
+  caption: string;
+  sources: Array<{ label: string; url: string }>;
+  image: string | null;
+};
+
+export type ArchiveProject = Project & Pick<ProjectEvidence, "image" | "kind">;

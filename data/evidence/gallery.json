@@ -1,0 +1,44 @@
+{
+  "touchline": {
+    "summary": "Touchline is a football match centre. It groups fixtures by competition and lets you move between match dates, search for a team and inspect a selected fixture.",
+    "exampleTitle": "Find a fixture without opening a report",
+    "example": "Pick a day, narrow the competition list, then choose a fixture to see its two teams and kickoff time. In this capture, Harbor FC and Orchard United are fictional clubs supplied to the original interface; no live analysis was run.",
+    "kind": "Interface capture",
+    "alt": "Touchline’s Match centre shows three upcoming Demo League fixtures alongside the selected Harbor FC and Orchard United match.",
+    "caption": "Original fixture screen using three synthetic matches. Dates and team names are demo input, not live results.",
+    "sources": [
+      {
+        "label": "Fixture navigation and search",
+        "url": "https://github.com/GodBoii/parimatch-football-prediction/blob/c41553c2d31d3e7250ecc49c428c9b2de483d1b1/frontend/app/dashboard.tsx"
+      },
+      {
+        "label": "Date selector",
+        "url": "https://github.com/GodBoii/parimatch-football-prediction/blob/c41553c2d31d3e7250ecc49c428c9b2de483d1b1/frontend/app/fixture-date.tsx"
+      }
+    ],
+    "image": "/media/evidence/touchline.webp"
+  },
+  "gods-eye-earth": {
+    "summary": "The Earth console is a keyless adaptation of Bilawal Sidhu’s open-source globe. It organizes public geographic layers, including earthquakes and natural events, without requiring an account.",
+    "exampleTitle": "Find a layer before turning it on",
+    "example": "Filter the layer catalogue to “Natural events”. The NASA EONET entry appears next to the globe and stays off until you choose it. This capture stops there: the map is visible, but no event data or tracking layers were requested.",
+    "kind": "Interface capture",
+    "alt": "God’s Eye Earth console with a globe centered on Africa, the Natural events layer in the left panel, and zero layers enabled.",
+    "caption": "Original Earth console, OpenStreetMap selected and all live layers off. Map data © OpenStreetMap contributors; upstream Earth console by Bilawal Sidhu.",
+    "sources": [
+      {
+        "label": "Earth edition guide",
+        "url": "https://github.com/GodBoii/Gods-eye/blob/cd1afbfc8221073734768dc77862f99b73853451/docs/earth-edition.md"
+      },
+      {
+        "label": "Upstream Earth console",
+        "url": "https://github.com/bilawalsidhu/gods-eye-view"
+      },
+      {
+        "label": "Map data attribution",
+        "url": "https://www.openstreetmap.org/copyright"
+      }
+    ],
+    "image": "/media/evidence/gods-eye-earth.webp"
+  }
+}

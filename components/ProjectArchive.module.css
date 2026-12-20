@@ -1,0 +1,15 @@
+.top { margin-bottom:clamp(2rem,4vw,4rem) }
+.top h1 { margin-bottom:1rem !important }
+.lede { font-size:clamp(1rem,1.5vw,1.3rem); max-width:55ch }
+.row, .head { grid-template-columns:minmax(82px,.64fr) minmax(150px,1.72fr) minmax(78px,.64fr) minmax(125px,1.1fr) auto }
+.row { align-items:center }
+.thumb { display:block; position:relative; width:100%; aspect-ratio:16/9; max-width:132px; padding:0; border-radius:6px; overflow:hidden; border:1px solid var(--line); background:#122034 }
+.thumb img { object-fit:contain }
+.note { display:grid; place-items:center; height:100%; color:var(--ink); background:var(--paper); font-size:.7rem; font-weight:650; text-align:center }
+.kind { color:#384c61; font-size:.82rem }
+.preview { z-index:8 }
+.preview > div { width:100%; aspect-ratio:16/9; position:relative; background:#101721 }
+.preview img { object-fit:contain }
+.preview > span { display:block; margin-top:5px; color:var(--ink); font-size:.82rem }
+@media(max-width:950px) { .row { grid-template-columns:minmax(62px, .37fr) minmax(0,1.7fr) auto; gap:clamp(10px,2.5vw,24px) } }
+@media(max-width:520px) { .row { grid-template-columns:68px minmax(0,1fr) auto } .row [class~="work-year"] { font-size:.8rem } .kind { font-size:.72rem } }

@@ -1,0 +1,186 @@
+{
+  "demo-llm-os": {
+    "summary": "A command-line chat prototype built around Phidata. It passes typed prompts to an LLM assistant with optional calculator, search and other tools.",
+    "exampleTitle": "A calculator prompt from the terminal",
+    "example": "Illustrative walkthrough: type a simple arithmetic question at the You prompt, then use exit to close the interactive loop. No provider request was run for this case study.",
+    "kind": "Source excerpt",
+    "alt": "Python input loop that reads a prompt and handles exit, quit, clear and empty input",
+    "caption": "The original terminal input and command handling, shown as source code.",
+    "sources": [
+      {
+        "label": "Source: demo-llm-agent/app.py",
+        "url": "https://github.com/GodBoii/demo-llm-os/blob/459673bc73976539d8d48309fe4c5308e324d4a0/demo-llm-agent/app.py#L37-L49"
+      }
+    ],
+    "image": "/media/evidence/demo-llm-os.webp"
+  },
+  "query-classifier-by-voice": {
+    "summary": "A Python voice and text utility that checks prioritized keyword categories first, falls back to MiniLM sentence similarity, and uses General when neither stage matches.",
+    "exampleTitle": "From weather request to a category",
+    "example": "The source uses “show current weather” as a reference phrase for the Realtime category. This is an example from the classifier, not a recorded microphone or handler run.",
+    "kind": "Source excerpt",
+    "alt": "Python classify function showing priority from keywords to embeddings to General",
+    "caption": "The original category fallback chain; no microphone recording or command execution.",
+    "sources": [
+      {
+        "label": "Source: python-backend/main.py",
+        "url": "https://github.com/GodBoii/query_classifier_byvoice/blob/70db2fd1d6d270469515f3c24339d049fee959b3/python-backend/main.py#L114-L123"
+      }
+    ],
+    "image": "/media/evidence/query-classifier-by-voice.webp"
+  },
+  "query-model": {
+    "summary": "A Python CLI that sends one question through DuckDuckGo Chat. It tries GPT-4o mini, Llama, Mixtral and Claude Haiku in order until a model returns a response.",
+    "exampleTitle": "One question, several possible fallbacks",
+    "example": "Illustrative walkthrough: a question about why the sky is blue tries the first model and can move to the next if that model fails or returns nothing. The public service was not contacted.",
+    "kind": "Source excerpt",
+    "alt": "Python loop over four model choices, returning the first response",
+    "caption": "The fallback loop from the public source. Model availability was not tested.",
+    "sources": [
+      {
+        "label": "Source: general_query.py",
+        "url": "https://github.com/GodBoii/query_model/blob/05439acc624a438143d2cb9909d3df354959bd8b/general_query.py#L13-L24"
+      }
+    ],
+    "image": "/media/evidence/query-model.webp"
+  },
+  "title-generator": {
+    "summary": "A background service that extracts the first user message from a stored chat, uses Gemini to suggest a session title, and writes title records back to Supabase.",
+    "exampleTitle": "Find the first user turn",
+    "example": "For a synthetic chat starting with “Plan a neighborhood litter cleanup,” the extraction step uses that request; if the session message list cannot provide it, the next lookup is stored runs. No real session or model was accessed.",
+    "kind": "Source excerpt",
+    "alt": "Python function looking up an initial user message in session data and runs",
+    "caption": "The first two lookups in the project’s extraction logic, shown without session data.",
+    "sources": [
+      {
+        "label": "Source: session_title_generator.py",
+        "url": "https://github.com/GodBoii/tittle-generator./blob/442a1b18ec11be3f96def554dbe78fcd47da8eb6/session_title_generator.py#L158-L169"
+      }
+    ],
+    "image": "/media/evidence/title-generator.webp"
+  },
+  "four-band-resistor-calculator": {
+    "summary": "An interactive Python calculator that turns four color bands into a resistance and tolerance. It validates each selection and formats resistance at the appropriate scale.",
+    "exampleTitle": "Brown, black, red, gold",
+    "example": "The original script was run offline with the numeric choices for brown, black, red and gold. It returned 1.00K Ω at ±5%.",
+    "kind": "Program output",
+    "alt": "Actual terminal output reporting Brown, Black, Red, Gold and 1.00K ohms plus or minus five percent",
+    "caption": "Actual result from the repository’s CLI with synthetic color-band input.",
+    "sources": [
+      {
+        "label": "Source: resistor_calci.py",
+        "url": "https://github.com/GodBoii/4band-resistor-calci/blob/9ba94fa0cf5b4def4359503d5adf3db0c01efb4f/resistor_calci.py#L89-L109"
+      }
+    ],
+    "image": "/media/evidence/four-band-resistor-calculator.webp"
+  },
+  "simple-python-codes": {
+    "summary": "A small collection of Python exercises in classes and data modeling, including cab fares, inheritance and a store model.",
+    "exampleTitle": "Add a fixed surcharge through inheritance",
+    "example": "On the cab fare exercise’s sample rates, a 10 km standard ride at 10 per km totals 100; a luxury ride at 15 per km with a 200 surcharge totals 350. These values follow directly from the original sample inputs.",
+    "kind": "Source excerpt",
+    "alt": "LuxuryCab overrides calculate_fare to add its fixed surcharge to the inherited fare",
+    "caption": "Source excerpt of the inheritance exercise, with no sample driver details.",
+    "sources": [
+      {
+        "label": "Source: tp2.py",
+        "url": "https://github.com/GodBoii/simple-python-codes/blob/f3a9d0378d3a5ffeb5515eead15bfb84c52f751e/tp2.py#L12-L20"
+      }
+    ],
+    "image": "/media/evidence/simple-python-codes.webp"
+  },
+  "linear-regression-python": {
+    "summary": "A Python exercise that calculates descriptive statistics for seven values and fits a scikit-learn straight line against the labels 1 through 7.",
+    "exampleTitle": "Fit a line to seven points",
+    "example": "With x values from 12 through 30 and integer targets 1 through 7, the script fits and plots a trend line through the original sample points.",
+    "kind": "Program output",
+    "alt": "Original Matplotlib chart with seven blue observations and a rising red fitted line",
+    "caption": "Chart produced by running the original script on its included fixture, without changing the model or points.",
+    "sources": [
+      {
+        "label": "Source: Linear-Regression.py",
+        "url": "https://github.com/GodBoii/Linear-Regression-using-python/blob/34ddf35b7b94dc7bc0f43173184c16d9c103d25f/Linear-Regression.py#L21-L52"
+      }
+    ],
+    "image": "/media/evidence/linear-regression-python.webp"
+  },
+  "music-recommendations": {
+    "summary": "An eight-song toy recommender. It expands the genres of liked tracks, filters them out, then ranks eligible tracks using genre fit, catalog popularity and a small random term.",
+    "exampleTitle": "Recommendations from two liked tracks",
+    "example": "The built-in sample starts with “Shape of You” and “Thriller.” Their pop and R&B genre tags drive the candidate filter, and the original songs are excluded. The sample is not a personalized or streaming recommendation.",
+    "kind": "Source excerpt",
+    "alt": "Python candidate filter excluding liked song IDs and expanding matching genres",
+    "caption": "The original candidate filter, before ranking or random variation.",
+    "sources": [
+      {
+        "label": "Source: music.py",
+        "url": "https://github.com/GodBoii/music-recommendations-/blob/cdd5c01373e73922a0a1cee3a6441cc829e0dda4/music.py#L54-L65"
+      }
+    ],
+    "image": "/media/evidence/music-recommendations.webp"
+  },
+  "tradebot": {
+    "summary": "An early Python market-charting and trading experiment combining price-history data, an EMA crossover and HTML chart output. The portfolio only illustrates its offline volatility calculation.",
+    "exampleTitle": "Volatility from closing prices",
+    "example": "A synthetic close series of 100, 102 and 101 produces one positive and one negative return. The source takes the standard deviation of those returns as its volatility measure. No live market or brokerage workflow was run.",
+    "kind": "Source excerpt",
+    "alt": "Python volatility helper measuring the standard deviation of percentage changes in closing prices",
+    "caption": "Read-only market-data calculation from the public source, not a brokerage interface.",
+    "sources": [
+      {
+        "label": "Source: yfdhanlive.py",
+        "url": "https://github.com/GodBoii/tradebot/blob/ae54003e62901293e8ce0f4a7ec2213ca0e603ff/yfdhanlive.py#L27-L36"
+      }
+    ],
+    "image": "/media/evidence/tradebot.webp"
+  },
+  "histobot": {
+    "summary": "A historical chart experiment with a checked-in interactive Plotly artifact for ITC. It shows five-minute candlesticks with a date range selector.",
+    "exampleTitle": "Inspect historical five-minute bars",
+    "example": "Open the committed chart to inspect the original five-minute OHLC candles and their time axis. This is an archived chart and not a live feed or recommendation.",
+    "kind": "Interface capture",
+    "alt": "Original Plotly chart for historical five-minute ITC candles, with a price axis and a mini-chart date selector",
+    "caption": "Screenshot of the original checked-in HTML chart opened locally with external requests blocked.",
+    "sources": [
+      {
+        "label": "historical_5min_candlestick_ITC_yfinance.html",
+        "url": "https://github.com/GodBoii/histobot/blob/eda7e2de6a591810eb1a225181e1b77e3d8aa94c/historical_5min_candlestick_ITC_yfinance.html"
+      }
+    ],
+    "image": "/media/evidence/histobot.webp"
+  },
+  "aetheria-ai-auto": {
+    "summary": "The public repository exists, but the checked remote had no refs or committed files to confirm what this project does.",
+    "exampleTitle": "What the public repository shows",
+    "example": "There is no committed source, README or demo to verify. No example or image from another Aetheria product is substituted.",
+    "kind": "Repository note",
+    "alt": "",
+    "caption": "No verified visual is available.",
+    "sources": [
+      {
+        "label": "Public repository",
+        "url": "https://github.com/GodBoii/Aetheria-ai-auto"
+      }
+    ],
+    "image": null
+  },
+  "godboii-profile": {
+    "summary": "The public GitHub profile uses a README to introduce the developer’s focus and link to Aetheria AI, MTPX and other projects.",
+    "exampleTitle": "Follow a project from the profile",
+    "example": "The first project card pairs the Aetheria landing page image checked into the profile repository with a link to the product site. No signed-in view is shown.",
+    "kind": "Repository note",
+    "alt": "Aetheria landing page heading above Initialize System and Download Binaries buttons, as shown on the public GitHub profile",
+    "caption": "The Aetheria card’s original project image from the profile repository, cropped to remove browser controls.",
+    "sources": [
+      {
+        "label": "aetheriaai.png",
+        "url": "https://github.com/GodBoii/GodBoii/blob/ed26cd119c72e5b3e8552b9c3398909a7c8d2a5e/aetheriaai.png"
+      },
+      {
+        "label": "Profile README",
+        "url": "https://github.com/GodBoii/GodBoii/blob/ed26cd119c72e5b3e8552b9c3398909a7c8d2a5e/README.md#L19-L49"
+      }
+    ],
+    "image": "/media/evidence/godboii-profile.webp"
+  }
+}

@@ -1,36 +1,14 @@
-import type { CaseModule } from "@/lib/types";
+import featured from "./evidence/featured.json";
+import middle from "./evidence/middle.json";
+import learning from "./evidence/learning.json";
+import gallery from "./evidence/gallery.json";
+import type { ProjectEvidence } from "@/lib/types";
 
-export const caseModules: CaseModule[] = [
-  {
-    type: "full",
-    media: "/media/MTP-website.mp4",
-    caption: "MTPX docs and AI-OS visuals anchor the current project archive.",
-  },
-  {
-    type: "textMedia",
-    align: "left",
-    title: "Agent systems, shown with their moving parts.",
-    body:
-      "The strongest public projects center on AI systems that connect models to tools, memory, code execution, browsers, providers, sessions, and realtime interfaces.",
-    media: "/media/aetheria-ai-chatUI.png",
-  },
-  {
-    type: "pair",
-    left: "/media/image copy 2.png",
-    right: "/media/image copy 7.png",
-    caption: "Public builds range from product websites to protocol and runtime experiments.",
-  },
-  {
-    type: "quote",
-    quote:
-      "The portfolio keeps polished launches and learning repos in the same archive, but explains them at the scale their public evidence supports.",
-  },
-  {
-    type: "stats",
-    items: [
-      { value: "27", label: "public GitHub repos" },
-      { value: "2022", label: "GitHub account created" },
-      { value: "AI-OS", label: "current center of gravity" },
-    ],
-  },
-];
+// Every archive entry has its own evidence record; never substitute another project's media.
+const bySlug: Record<string, ProjectEvidence> = { ...featured, ...middle, ...learning, ...gallery };
+
+export function getProjectEvidence(slug: string): ProjectEvidence {
+  const evidence = bySlug[slug];
+  if (!evidence) throw new Error(`No project evidence for ${slug}`);
+  return evidence;
+}

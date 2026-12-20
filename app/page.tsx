@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowDown, CodeXml, Cpu, GitBranch, Plane } from "lucide-react";
 import { Flight } from "@/components/Flight";
 import { Sky } from "@/components/Sky";
+import { getSelectedWork } from "@/data/selectedWork";
 import { Craft } from "@/components/Craft";
 import { ShowreelModal } from "@/components/ShowreelModal";
 
@@ -51,7 +52,7 @@ export default function Home() {
               <h2>Selected <em>craft.</em></h2>
               <p>AI workspaces, tools and live dashboards. Open a project to take a closer look.</p>
             </div>
-            <Craft />
+            <Craft projects={getSelectedWork()} />
             <Link href="/work" className="archive">
               <svg aria-hidden="true" viewBox="0 0 210 74" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M6 60V10h5V5h54v5h6v5h126v5h5v10" />

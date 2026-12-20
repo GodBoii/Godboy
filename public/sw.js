@@ -1,4 +1,4 @@
-const CACHE_VERSION = "godboy-site-v7";
+const CACHE_VERSION = "godboy-site-v8";
 const PAGE_CACHE = `${CACHE_VERSION}-pages`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 const CORE_ROUTES = ["/", "/work", "/studio"];

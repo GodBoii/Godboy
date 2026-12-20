@@ -1,0 +1,124 @@
+{
+  "ai-os": {
+    "summary": "Aetheria’s Electron desktop app pairs chat with local folders, code and media workspaces, and a shared Python backend. Work can start from the main window or from a small desktop-wide prompt.",
+    "exampleTitle": "Start a chat without switching windows",
+    "example": "On Windows, Ctrl+Shift+Space opens Quick Prompt. Type “Summarize the decisions in my project brief,” then press Enter to start a new Aetheria conversation. Shift+Enter adds a line without submitting.",
+    "kind": "Interface capture",
+    "alt": "Aetheria Quick Prompt with sample text, keyboard hints, and a Send button",
+    "caption": "The actual Quick Prompt desktop renderer opened locally in Chromium; sample text was not submitted.",
+    "sources": [
+      {
+        "label": "Official desktop releases",
+        "url": "https://github.com/GodBoii/AI-OS-website/releases"
+      },
+      {
+        "label": "Aetheria product site",
+        "url": "https://aetheriaai.online"
+      }
+    ],
+    "image": "/media/evidence/ai-os.webp"
+  },
+  "mtpx": {
+    "summary": "MTPX is a Python SDK and CLI for registering tools, running a model–tool loop, and streaming progress events. The offline example uses a deterministic provider and a real Python function instead of a cloud model.",
+    "exampleTitle": "See an offline tool call from start to finish",
+    "example": "The project’s offline example routes a tiny addition request to demo.add. Its recorded run emits a start event, plans and runs the tool, then reports 42. No account or API key is involved.",
+    "kind": "Program output",
+    "alt": "MTPX offline-agent terminal output showing demo.add followed by Tool result: 42",
+    "caption": "Recorded stdout from the first-party CLI demo, typeset for readability. The run used no network.",
+    "sources": [
+      {
+        "label": "Offline example source",
+        "url": "https://github.com/GodBoii/MTP-Model-Tools-Protocol-/blob/b6732009387dd07fbfd6cb319ca34f35bd965aaf/public/downloads/offline_agent.py"
+      },
+      {
+        "label": "Recorded CLI transcripts",
+        "url": "https://github.com/GodBoii/MTP-Model-Tools-Protocol-/blob/b6732009387dd07fbfd6cb319ca34f35bd965aaf/public/media/cli-transcripts.json"
+      },
+      {
+        "label": "Package source",
+        "url": "https://github.com/GodBoii/MTP"
+      }
+    ],
+    "image": "/media/evidence/mtpx.webp"
+  },
+  "mtpx-documentation-frontend": {
+    "summary": "This Next.js site is the guide to using MTPX, not the SDK itself. It groups guides, recipes and provider references into linked chapters, with captured terminal demos alongside the instructions.",
+    "exampleTitle": "Follow the Quickstart without credentials",
+    "example": "Open Quickstart from the documentation index, download the offline agent, and follow the walkthrough to see a tool-call trace before configuring a hosted provider.",
+    "kind": "Interface capture",
+    "alt": "MTPX documentation Quickstart page titled Create your first agent",
+    "caption": "Browser capture of the published MTPX Quickstart chapter.",
+    "sources": [
+      {
+        "label": "Published Quickstart",
+        "url": "https://mtp-model-tools-protocol.vercel.app/docs/quickstart"
+      },
+      {
+        "label": "Documentation site source",
+        "url": "https://github.com/GodBoii/MTP-Model-Tools-Protocol-/tree/b6732009387dd07fbfd6cb319ca34f35bd965aaf"
+      }
+    ],
+    "image": "/media/evidence/mtpx-documentation-frontend.webp"
+  },
+  "pca": {
+    "summary": "A PyTorch transformer research implementation that combines several attention mechanisms with a recursive mixture-of-experts block. The repository presents an experimental architecture; this case makes no claims about model quality or speed.",
+    "exampleTitle": "Choose attention by layer",
+    "example": "The attention registry checks two configurable layer boundaries. Early layers use grouped-query attention with rotary positions, middle layers switch to Lightning Attention, and later layers use multi-latent attention.",
+    "kind": "Source excerpt",
+    "alt": "Concept diagram contrasting a standard language model with the repository’s proposed recursive architecture",
+    "caption": "Architecture sketch taken from the PCA source repository; it illustrates the design proposal, not a benchmark.",
+    "sources": [
+      {
+        "label": "Attention selection code",
+        "url": "https://github.com/GodBoii/Polymathic-Cognitive-Architecture-PCA-/blob/5decdf09bce3ed11c1e7df4ace3d2348ff5b9a63/attention_modules/registry.py"
+      },
+      {
+        "label": "Original architecture diagram",
+        "url": "https://github.com/GodBoii/Polymathic-Cognitive-Architecture-PCA-/blob/5decdf09bce3ed11c1e7df4ace3d2348ff5b9a63/current_llm_vs_your_proposed_architecture.svg"
+      }
+    ],
+    "image": "/media/evidence/pca.webp"
+  },
+  "aetheria-ai-website": {
+    "summary": "Aetheria’s browser workspace for chat, research, scheduled tasks, and website projects. It shares a backend with the desktop app and can be installed from supported browsers as a Progressive Web App.",
+    "exampleTitle": "Start from a document in the browser",
+    "example": "After signing in, attach a brief in the chat composer and ask Aetheria to pull out open questions. Turning on Plan lets you review a proposed approach before moving into execution.",
+    "kind": "Interface capture",
+    "alt": "Aetheria AI sign-in form beside a purple particle globe, with empty email and password fields",
+    "caption": "Signed-out Aetheria web app captured from a local build, with authentication and back-end requests blocked.",
+    "sources": [
+      {
+        "label": "Web workspace guide",
+        "url": "https://github.com/GodBoii/Aetheria-ai-website/blob/a87872ef3cdec0694007bb643a9888aaccb64ddb/README.md"
+      },
+      {
+        "label": "Web sign-in screen",
+        "url": "https://github.com/GodBoii/Aetheria-ai-website/blob/a87872ef3cdec0694007bb643a9888aaccb64ddb/src/auth/AuthScreen.tsx"
+      }
+    ],
+    "image": "/media/evidence/aetheria-ai-website.webp"
+  },
+  "mtp": {
+    "summary": "The source repository for the MTPX Python package. This project entry focuses on packaging and entry points: the distribution is named mtpx, the import is mtp, and the installed command is also mtp.",
+    "exampleTitle": "Trace the installed command to Python",
+    "example": "The project manifest maps mtp to mtp.cli.main:main. After installing the package, mtp --help uses that entry point to list commands such as new, run, and doctor.",
+    "kind": "Source excerpt",
+    "alt": "Selected MTP project manifest lines showing the mtpx package name and the mtp command entry point",
+    "caption": "Selected lines from the actual pyproject.toml; the package source link opens the full manifest.",
+    "sources": [
+      {
+        "label": "Python package manifest",
+        "url": "https://github.com/GodBoii/MTP/blob/fe251da48aa6776d3e2b6fafcb2123e0ae5b5d65/pyproject.toml"
+      },
+      {
+        "label": "CLI entry point",
+        "url": "https://github.com/GodBoii/MTP/blob/fe251da48aa6776d3e2b6fafcb2123e0ae5b5d65/src/mtp/cli/main.py"
+      },
+      {
+        "label": "PyPI distribution",
+        "url": "https://pypi.org/project/mtpx/"
+      }
+    ],
+    "image": "/media/evidence/mtp.webp"
+  }
+}

@@ -114,3 +114,9 @@
   .orbit, .radius { display: contents }
   .tile { position: static; width: 100% }
 }
+
+.actions { display:flex; align-items:center; flex-wrap:wrap; gap:.15rem .85rem; margin-right:auto }
+.actions a { white-space:nowrap }
+.actions a + a { opacity:.82; font-weight:550 }
+.actions a:hover { text-decoration:underline; text-underline-offset:4px }
+@media (max-width:480px) { .actions { gap:0 .35rem } .actions a { padding-inline:2px; font-size:.8rem } }

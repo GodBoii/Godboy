@@ -1,0 +1,211 @@
+{
+  "polymarket": {
+    "summary": "World Cup Arena is a Python backend and Next.js dashboard that keeps agent run events and transcripts visible in one place.",
+    "exampleTitle": "Find a previous run",
+    "example": "The dashboard keeps Run history next to the transcript so a reviewer can return to a recorded run instead of searching through a live stream.",
+    "kind": "Source excerpt",
+    "alt": "Source excerpt from the Next.js dashboard showing the Run history panel",
+    "caption": "Dashboard source, not a live run. No transactions or account records are shown.",
+    "sources": [
+      {
+        "label": "Run-history component",
+        "url": "https://github.com/GodBoii/polymarket/blob/1ab4db2c9ef870e6842eb8204b768014cc39eeb5/app/dashboard/page.tsx#L582"
+      },
+      {
+        "label": "Repository overview",
+        "url": "https://github.com/GodBoii/polymarket/blob/1ab4db2c9ef870e6842eb8204b768014cc39eeb5/README.md"
+      }
+    ],
+    "image": "/media/evidence/polymarket.webp"
+  },
+  "agentic-trading": {
+    "summary": "Agentic Trading is the codebase behind PolyCognition, a research and assisted-trading interface for Indian equities. Its public site describes how the system records an agent’s reasoning for later review.",
+    "exampleTitle": "Read how a decision is recorded",
+    "example": "The signed-out How it works section explains the run log: the system records what an agent saw and why so the decision can be read back later.",
+    "kind": "Interface capture",
+    "alt": "Public PolyCognition homepage with the heading Read the reasoning before the money moves",
+    "caption": "Signed-out landing page. It shows the product story, not a market result or account.",
+    "sources": [
+      {
+        "label": "Public landing implementation",
+        "url": "https://github.com/GodBoii/agentic-trading/blob/75475879a9dc373fb69f661437da9b512f2ee5d6/app/page.tsx"
+      },
+      {
+        "label": "Public landing page",
+        "url": "https://www.polycognition.online/"
+      }
+    ],
+    "image": "/media/evidence/agentic-trading.webp"
+  },
+  "cross-communication-protocol": {
+    "summary": "CCP is a cross-device connectivity project with native Android and Windows apps. It organizes the paired-device experience around discovery, file transfer and a remote panel.",
+    "exampleTitle": "Move a file between your own devices",
+    "example": "The project documents pairing two owned devices and transferring a local file between its Android and Windows clients. The other platform folders are placeholders.",
+    "kind": "Source excerpt",
+    "alt": "Project README excerpt listing the Android and Windows apps, relay, and reserved platform folders",
+    "caption": "The project’s own repository layout. No device identity, transfer data, or security internals are shown.",
+    "sources": [
+      {
+        "label": "Project README",
+        "url": "https://github.com/GodBoii/Cross-communication-protocol/blob/75dec8b84c5093fd5e5933ae5d13f40bb849940f/README.md"
+      }
+    ],
+    "image": "/media/evidence/cross-communication-protocol.webp"
+  },
+  "pawsitive-strides": {
+    "summary": "Pawsitive Strides is an India-focused marketplace prototype for dog owners and walkers, with separate journeys for finding a walk or offering one.",
+    "exampleTitle": "Start an owner or walker journey",
+    "example": "On the public landing page, the main finder action starts the pet-owner path; the walker action starts a separately labeled enrollment path. The capture does not show a verified booking or payment.",
+    "kind": "Recorded demo",
+    "alt": "Pawsitive Strides homepage recording cropped to show the owner and walker entry actions",
+    "caption": "A frame from the project’s own preview, cropped to product copy and the ‘Find a Dog Walker’ and ‘Become a Dog Walker’ actions.",
+    "sources": [
+      {
+        "label": "Landing-page source",
+        "url": "https://github.com/GodBoii/Pawsitive-Strides/blob/2f3cec83f443087d940c2062b976a3b70f8d3a65/public/index.html"
+      },
+      {
+        "label": "Roles and platform overview",
+        "url": "https://github.com/GodBoii/Pawsitive-Strides/blob/2f3cec83f443087d940c2062b976a3b70f8d3a65/README.md"
+      }
+    ],
+    "image": "/media/evidence/pawsitive-strides.webp"
+  },
+  "ai-os-website": {
+    "summary": "The Aetheria AI product website uses a paper layout built in Next.js: pen illustrations and an uneven four-way grid frame the product sections.",
+    "exampleTitle": "Turn the sheet from its center",
+    "example": "On the paper homepage, select the center star or press the left/right arrows to turn the sheet; selecting an illustrated panel opens its page.",
+    "kind": "Interface capture",
+    "alt": "Paper homepage with a black center star and four illustrated panels for Overview, Workspaces, Plugins, and Download",
+    "caption": "Paper homepage screenshot checked into the AI-OS Website repository.",
+    "sources": [
+      {
+        "label": "Original repository screenshot",
+        "url": "https://github.com/GodBoii/AI-OS-website/blob/3db75b00ec9cd63d1eab1fa29d763fd88d96d609/public/paper-home.png"
+      },
+      {
+        "label": "Paper navigation documentation",
+        "url": "https://github.com/GodBoii/AI-OS-website/blob/3db75b00ec9cd63d1eab1fa29d763fd88d96d609/README.md"
+      }
+    ],
+    "image": "/media/evidence/ai-os-website.webp"
+  },
+  "godboy-portfolio": {
+    "summary": "The Godboy portfolio links a motion-led homepage and a project archive to individual case studies.",
+    "exampleTitle": "Go from the archive to a case study",
+    "example": "Open Project archive and select an entry such as MTPX. The archive links its rows to individual project pages rather than asking you to find the project elsewhere.",
+    "kind": "Interface capture",
+    "alt": "Godboy project archive on a blue background, showing the first project rows",
+    "caption": "Snapshot of the signed-out public Project archive before this update.",
+    "sources": [
+      {
+        "label": "Project archive source",
+        "url": "https://github.com/GodBoii/Godboy/blob/761de4a954219d24f1c8cf85d89b6d138f604c59/app/work/page.tsx"
+      },
+      {
+        "label": "Project archive",
+        "url": "https://godboy.dpdns.org/work"
+      }
+    ],
+    "image": "/media/evidence/godboy-portfolio.webp"
+  },
+  "portfolio": {
+    "summary": "This separate portfolio repository includes an alternate Next.js frontend with a showreel, selected work, and hover previews. Its README also documents a Vite portfolio prototype.",
+    "exampleTitle": "Preview a project before opening it",
+    "example": "The Next.js version maps selected projects to archive-style rows. A pointer over a row supplies the active project and screen position for the floating preview.",
+    "kind": "Interface capture",
+    "alt": "Alternate portfolio archive with the Select work heading and rows for Aetheria AI and MTPX",
+    "caption": "The alternate Next.js project archive rendered from its original components. The hosted preview requires Vercel sign-in; this is a local capture.",
+    "sources": [
+      {
+        "label": "Next.js alternate portfolio",
+        "url": "https://github.com/GodBoii/portfolio/blob/24a8573e4d9358c97c2c6874c6e40a5a11173c65/frontend/app/page.tsx"
+      },
+      {
+        "label": "Archive implementation",
+        "url": "https://github.com/GodBoii/portfolio/blob/24a8573e4d9358c97c2c6874c6e40a5a11173c65/frontend/app/work/page.tsx"
+      },
+      {
+        "label": "Vite prototype README",
+        "url": "https://github.com/GodBoii/portfolio/blob/24a8573e4d9358c97c2c6874c6e40a5a11173c65/README.md"
+      }
+    ],
+    "image": "/media/evidence/portfolio.webp"
+  },
+  "dbboss-calculator": {
+    "summary": "DBBoss is a web calculator that organizes a numeric collection into a selectable result grid. It separates the controls from the filtered-out values.",
+    "exampleTitle": "Inspect the filter controls",
+    "example": "Expand Common Filters to reveal two optional inputs; Clear Filters returns the calculator to its unfiltered view. This case study concerns the interface, not prediction claims.",
+    "kind": "Interface capture",
+    "alt": "Dark calculator with numbered toggles, a collapsible filters panel and a result grid",
+    "caption": "Public calculator in its default state. No account, bets, or prediction results appear.",
+    "sources": [
+      {
+        "label": "Calculator filter interface",
+        "url": "https://github.com/GodBoii/dbboss-calculator/blob/2782c02207dfa88c9b14daabe11a1db8fb40dd14/src/app/page.tsx#L366"
+      },
+      {
+        "label": "Public calculator",
+        "url": "https://dbboss-calculator.vercel.app/"
+      }
+    ],
+    "image": "/media/evidence/dbboss-calculator.webp"
+  },
+  "best": {
+    "summary": "Best is a browser-based Bus Schedule Management System with schedule entry, fleet scheduling and report views.",
+    "exampleTitle": "Preview a depot schedule report",
+    "example": "The documented Reports flow selects a depot and date, then opens a preview that can be printed or downloaded as PDF.",
+    "kind": "Interface capture",
+    "alt": "Best Bus Schedule Management System sign-in screen with blank email and password fields",
+    "caption": "The original sign-in component rendered offline. The report example comes from the repository documentation, not a signed-in session.",
+    "sources": [
+      {
+        "label": "Report workflows",
+        "url": "https://github.com/GodBoii/Best/blob/7f1870d4369686ab9a7ecdbd6942787ba893f950/README.md#generating-reports"
+      },
+      {
+        "label": "Fleet screen implementation",
+        "url": "https://github.com/GodBoii/Best/blob/7f1870d4369686ab9a7ecdbd6942787ba893f950/src/app/fleet/page.jsx"
+      },
+      {
+        "label": "Original sign-in component",
+        "url": "https://github.com/GodBoii/Best/blob/7f1870d4369686ab9a7ecdbd6942787ba893f950/src/app/login/page.jsx"
+      }
+    ],
+    "image": "/media/evidence/best.webp"
+  },
+  "imrclabs-website": {
+    "summary": "The IMRC Labs company site is a static HTML catalog covering construction-material testing and infrastructure assessment services.",
+    "exampleTitle": "Go from a service listing to its detail page",
+    "example": "Open Rock Testing in the services catalog to see the dedicated overview and the available tests grouped together on one page.",
+    "kind": "Interface capture",
+    "alt": "IMRC Labs Rock Testing Services panel listing compressive strength, density, porosity and other laboratory tests",
+    "caption": "Rock Testing panel rendered from the project's published HTML and CSS. The photograph, contact details and admin interface are excluded.",
+    "sources": [
+      {
+        "label": "Rock Testing service source",
+        "url": "https://github.com/GodBoii/imrclabs-website/blob/830e1267d520c15cc0aca8c5b2dac498e0ba5dfd/services/rock-testing.html"
+      },
+      {
+        "label": "Services catalog source",
+        "url": "https://github.com/GodBoii/imrclabs-website/blob/830e1267d520c15cc0aca8c5b2dac498e0ba5dfd/services.html"
+      }
+    ],
+    "image": "/media/evidence/imrclabs-website.webp"
+  },
+  "delta-exchange-option-trade": {
+    "summary": "The public Trade Cognition landing page distinguishes the signed-in options workspace from a separate Public market analysis route.",
+    "exampleTitle": "Find the two entry points",
+    "example": "The public page labels Trading dashboard and Public market analysis separately. The screenshot documents the signed-out page; no account was opened and no orders or strategies were tested.",
+    "kind": "Interface capture",
+    "alt": "Dark Trade Cognition landing page with workspace description and an empty sign-in form",
+    "caption": "Signed-out public deployment. The listed GitHub URL did not expose a public source tree.",
+    "sources": [
+      {
+        "label": "Trade Cognition public landing",
+        "url": "https://delta-exchange-option-trade.vercel.app/"
+      }
+    ],
+    "image": "/media/evidence/delta-exchange-option-trade.webp"
+  }
+}
